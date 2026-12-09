@@ -9,12 +9,12 @@ to obtain a count.
 From the repository root, for example:
 
 ```sh
-python3 -B skills/charter/scripts/count_tokens.py architecture.md
+python3 -B skills/structure/scripts/count_tokens.py architecture.md
 ```
 
 If Python is absent, `scripts/count_tokens.mjs` (Node.js 22+) takes the same arguments
 and prints the same report as the Python script under Python 3.14, for example
-`node skills/charter/scripts/count_tokens.mjs architecture.md`. Node.js cannot see the
+`node skills/structure/scripts/count_tokens.mjs architecture.md`. Node.js cannot see the
 original bytes of an argument that is not valid UTF-8, so it stops with status 2 for any
 argument containing U+FFFD. With no runtime, estimate by hand from the file sizes and
 say so. PowerShell versions are planned but not yet available.
@@ -73,7 +73,7 @@ references. It helps identify unnecessary reading; it does not prevent file bloa
 or judge the quality of a contract.
 
 A project may adopt checks at session start, after a completed phase, and during
-closing capture. The [memory guide](memory-guide.md#optional-reading-cost-routine)
+closing capture. The [verification summary](../../docs/verification.md#local-checks-of-this-edition)
 explains that optional routine. Follow an adequate existing project procedure
 instead of loading or adopting an alternative.
 
@@ -83,7 +83,7 @@ discover files. For example, from a Galleon checkout with a synthetic project at
 ../timer, its declared set could be measured with:
 
 ```sh
-python3 -B skills/charter/scripts/count_tokens.py --json ../timer/AGENTS.md ../timer/memory/CONTEXT.md ../timer/memory/state.md ../timer/tasks/quiet-mode.md
+python3 -B skills/structure/scripts/count_tokens.py --json ../timer/AGENTS.md ../timer/memory/CONTEXT.md ../timer/memory/state.md ../timer/tasks/quiet-mode.md
 ```
 
 This example assumes those files exist; adapt the paths to the real project and

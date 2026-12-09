@@ -42,7 +42,7 @@ Galleon helps a project grow through three phases of increasing independence.
 
 1. **Discovery and scaffolding: skills are active guides.** When a project lacks working agreements, the relevant skills supply the procedural knowledge for discovering them: ask the human what matters, identify missing boundaries, propose the smallest useful contract, adapt a form, and record evidence. While that knowledge lives only in the skills, the project still depends on their guidance. Particular templates remain optional because existing records or other adequate procedures may already serve the job.
 2. **Self-explanation: the project owns its framework.** Agreed rules, routes, task contracts, and continuation procedures become project-owned records. For example, `AGENTS.md` can hold the working agreement, `CONTEXT.md` can route to owners, and `work/` can hold task contracts. Existing coherent names and homes remain valid. The adopted records explain how to do the work without requiring the original Galleon forms or guides.
-3. **Durability: the scaffolding can step back.** Routine work can follow the project's records through plain requests such as “Continue this project” or “Read CONTEXT.md and fix bug X.” A fresh session without Galleon skills or prior conversation context provides evidence for this independence when it can find the relevant rules, contract, current state, and authorized next action. A bounded task then tests whether those records support actual work. Skills remain available when useful, including for a new boundary, an Import reorganization, or a Survey review.
+3. **Durability: the scaffolding can step back.** Routine work can follow the project's records through plain requests such as “Continue this project” or “Read CONTEXT.md and fix bug X.” A fresh session without Galleon skills or prior conversation context provides evidence for this independence when it can find the relevant rules, contract, current state, and authorized next action. A bounded task then tests whether those records support actual work. Skills remain available when useful, including for a new boundary, a mapping application, or an audit review.
 
 These phases describe independence for the work a project actually supports, not a
 required file count or a permanent graduation. A mature project may need discovery
@@ -51,7 +51,7 @@ with few records, while a larger one may need several distinct owners.
 
 The person directing the project remains vigilant, asking: “Should there be a
 contract here?” or “Which workflow am I explaining again each session?” The agent
-can also identify a gap and propose it for review. Charter helps plan the boundary
+can also identify a gap and propose it for review. Galleon-structure helps plan the boundary
 and routes work to the relevant methods. Galleon helps discover the smallest
 arrangement that works and preserve what already does.
 
@@ -98,28 +98,19 @@ project/
 
 These names are examples. Existing homes can remain authoritative; useful routing does not require competing copies or a universal skeleton.
 
-### Nine skills, bounded methods
+### Four skills, one chain
 
-Galleon provides nine skills. Each implements a bounded method for working with the project's context. The project's declared contracts define the applicable inputs, owners, allowed changes, outputs, and checks. Installing a skill does not authorize a change; a missing boundary calls for a proposal or a stop.
+Galleon provides four skills. Structure proposes the shape and stops for approval. Scaffold builds only the approved plan and records state. Audit checks the work against the plan and stops for the accept-or-send-back verdict. Catalog is not a stage: the other skills invoke it on demand for a named gap, and the user chooses among its studied options.
 
 | Skill | Method and boundary |
 | --- | --- |
-| `charter` | Think through a build, feature, solution, or structure; produce a decision-ready plan with an explicit execution handoff, without implementation. |
-| `scaffold` | Establish accepted missing structure through declared creations, without overwrite. |
-| `import` | Apply an accepted existing-context mapping while preserving content, ownership, and references. |
-| `delegate` | Turn an accepted larger plan into written work items; no model selection or chat dispatch. |
-| `survey` | Evaluate a named result against its plan; report evidence without repair or acceptance. |
-| `remember` | Capture verified state at existing owners; no restoration or restructuring. |
-| `sync` | Correct navigation from authoritative facts; no new rules or owners. |
-| `audit` | Test whether a context harness supports its promised job; findings and scoped evidence, without live repair. |
-| `diagnose` | Explain an observed failure and propose a bounded response; no repair or reset. |
+| `galleon-structure` | Read the project, name unsettled gaps, propose the smallest justified shape, stop for approval. |
+| `galleon-scaffold` | Build only the approved plan at declared homes, run project checks, record verified state, hand off to audit. |
+| `galleon-audit` | Check work clause by clause against the accepted plan, verify custom checks before trusting them, record the verdict, stop for accept or send-back. |
+| `galleon-catalog` | Return fitted studied options for a named gap from bundled entries, or name the existing contract that already covers it. |
 
-Use the methods the job needs. They are not a mandatory nine-stage pipeline.
-Charter separates planning from execution, but it bridges them with an explicit
-handoff: when you approve the plan, the same agent continues immediately into
-implementation under your project's development workflow without restarting
-the conversation. Passing checks supplies evidence; human acceptance remains
-a separate decision. Capture records verified state; restoration follows the
+Installing a skill does not authorize a change; a missing boundary calls for a proposal or a stop.
+Passing checks supplies evidence; human acceptance remains a separate decision at every gate. Capture records verified state; restoration follows the
 project's own procedure.
 
 ## A plain request or a skill invocation
@@ -129,7 +120,7 @@ Once the project explains its working process, a person can ask for work in ordi
 ```text
 “Continue this project.” ───┐
                             ├─→ project records and contracts
-“Use charter to plan…” ─────┘        → scoped work and review
+“Use galleon-structure to plan…” ─────┘        → scoped work and review
 ```
 
 A testing skill can help an agent write test cases, while a plugin might give it access to an issue tracker. But the project's purpose and working agreement need a durable home as those capabilities change. Galleon helps establish that home in the project's own records.
@@ -161,16 +152,16 @@ The name isn’t about size. A galleon suggests something large, but Galleon sta
 
 The core skills are pure Markdown files; they do not require Python, runtime
 frameworks, or external dependencies. For projects that want deterministic local
-checks, four optional, dependency-free Python 3 helper scripts are bundled under
-the skills for token estimation, link verification, file inventories, and name
-collision previews. If Python is absent, every helper also ships as a Node.js 22+
+checks, four optional, dependency-free Python 3 helper scripts are bundled with
+the skills (token estimation in structure, collision previews in scaffold, file
+inventories and link verification in audit). If Python is absent, every helper also ships as a Node.js 22+
 script with the same arguments and output; otherwise agents use their own file tools or
 standard shell commands and report the check as manual. PowerShell versions are planned but not yet available.
 
 Clone or download this repository. Then ask your coding agent:
 
 ```text
-Read docs/getting-started.md. Preview installing Galleon's nine skills in this
+Read docs/getting-started.md. Preview installing Galleon's four skills in this
 project's supported skill directory. Stop on existing names, do not replace them,
 and offer the gal- prefix if needed. After installation, show what was installed
 and how to start a fresh session that can discover it.
@@ -190,8 +181,10 @@ Try one small job, report what happened, or improve a guide or template.
 [CONTRIBUTING.md](CONTRIBUTING.md) explains how to help, including independent verification.
 
 The [verification summary](docs/verification.md) separates earlier engineering evidence
-from this edition's pending independent trial. [Selected, sanitized results](verification/samples.md)
+from the new edition's verification status. [Selected, sanitized results](verification/samples.md)
 report observed checks and their limits without publishing working histories or personal paths.
+The four-skill edition completed an end-to-end chain proof on a disposable
+project in December 2026; `docs/verification.md` records its results and limits.
 The [project-owned continuation report](verification/project-owned-continuation.md)
 records three CLI trials without a visible skills catalog, including successful
 recovery and the evidence and capture defects that remained.

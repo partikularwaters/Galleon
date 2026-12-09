@@ -62,7 +62,7 @@ original project or alter a live installation merely to demonstrate a failure.
 The [resource catalog](docs/resources.md) identifies the owning skill for each form
 and guide. Propose changes at that owner; keep installed resource links local.
 
-Use the [contents-list guidance](skills/charter/guide.md#contents-lists) when sections
+Use the [structure guide](skills/structure/guide.md) when sections
 need independent selection. Keep that guidance at its owner.
 
 Use plain language, small examples, and explained benefits. An illustrative layout
@@ -106,7 +106,7 @@ For example:
 
 ```text
 Assisted-by: OpenAI Codex (GPT-6.1)
-Assisted-by: Meta Muse (Muse Spark 1.3)
+Assisted-by: Muse (Muse Spark 1.3)
 ```
 
 Name only actual contributing products and models. If the model is unknown, name

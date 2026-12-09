@@ -7,7 +7,7 @@ Use a disposable project and redact personal details before sharing.
 - Coding agent and version, when available:
 - Small task:
 - Installation steps actually followed:
-- Were nine skills discovered, and did Charter's guide load?
+- Were the four Galleon skills discovered, and did the structure guide load?
 - Did the agent find existing rules or explain a missing boundary with an example?
 - What work was authorized, and what changed?
 - Checks and observed results:

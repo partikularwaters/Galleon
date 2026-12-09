@@ -16,11 +16,16 @@ Earlier implementation results and lean-edition checks are listed separately.
 
 ## This edition
 
-The skills have been rewritten to follow project-owned agreements without requiring
-the old engine. Earlier results do not automatically qualify these revisions or a
-new installation route. This edition is unversioned and has not completed an
-independent unfamiliar-reader trial. No universal agent or operating-system support
-is claimed. Named tools in the README illustrate the use case.
+The four skills (`galleon-structure`, `galleon-scaffold`, `galleon-audit`,
+`galleon-catalog`) replace the earlier nine-skill edition. Earlier results do
+not automatically qualify these revisions or a new installation route. This
+edition completed an end-to-end chain proof on a disposable project in
+December 2026: structure proposal with a catalog lookup, scaffold build of
+exactly the approved write set, and an independent audit verdict of PASS on
+every clause at the stronger separation tier. One synthetic project and one
+run: a strong usability signal, not proof for every project. No universal
+agent or operating-system support is claimed. Named tools in the README
+illustrate the use case.
 
 The skills instruct the agent to follow the project's agreements and perform
 appropriate checks. Optional helpers estimate reading cost, check named local link
@@ -50,7 +55,7 @@ validation is claimed. Existing project procedures determine when it is useful.
 
 ## Optional local link helper
 
-The [link helper](../skills/sync/link-checking.md) passed 13 focused checks on macOS
+The [link helper](../skills/audit/link-checking.md) passed 13 focused checks on macOS
 with Python 3.9.6. They cover real and missing targets, Unicode and space paths,
 directory targets, path escape and symlinks, code examples, unsupported syntax,
 coverage counts, resource bounds, detected input changes, no-write behavior, and
@@ -183,7 +188,7 @@ modification time may escape detection; Linux and macOS keep their existing chec
 
 The Node.js helpers now use Windows line endings for stdout and stderr on Windows.
 Both link checkers reject trailing spaces or dots and reserved punctuation in local
-path components on every platform, as the [link guide](../skills/sync/link-checking.md)
+path components on every platform, as the [link guide](../skills/audit/link-checking.md)
 explains. The Node.js link checker also matches Python's Windows rejection of control
 characters. These are bounded helper policies, not a complete filesystem emulator.
 

@@ -15,7 +15,7 @@ require Python or this helper.
 `scripts/check_links.mjs` (Node.js 22+) takes the same arguments, returns the same exit
 codes, and prints the same report as the Python script under Python 3.14. Prefer Python,
 then Node.js; install nothing just to run a check. For example,
-`node skills/sync/scripts/check_links.mjs --root . CONTEXT.md`. It reproduces Python's
+`node skills/audit/scripts/check_links.mjs --root . CONTEXT.md`. It reproduces Python's
 whitespace, line-splitting, and Python 3.14 URL-splitting rules by hand, because
 JavaScript defines those differently. Python's own URL parsing has changed between
 releases: Python 3.9.6, for example, reports `[x](< ../good.md>)` and `a://[bad]/x`
@@ -35,13 +35,13 @@ every file merely because a skill is available.
 Run the script at its actual installed location. From the source repository:
 
 ```sh
-python3 skills/sync/scripts/check_links.py --root . CONTEXT.md docs/getting-started.md
+python3 skills/audit/scripts/check_links.py --root . CONTEXT.md docs/getting-started.md
 ```
 
 For structured output:
 
 ```sh
-python3 skills/sync/scripts/check_links.py --root . --json CONTEXT.md docs/getting-started.md
+python3 skills/audit/scripts/check_links.py --root . --json CONTEXT.md docs/getting-started.md
 ```
 
 The selected root is the boundary. Input document names are relative to it. A link

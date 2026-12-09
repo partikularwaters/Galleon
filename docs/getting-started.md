@@ -1,6 +1,6 @@
 # Getting started
 
-The core is nine self-contained Markdown skills. They teach a project how to
+The core is four self-contained Markdown skills. They teach a project how to
 discover, structure, and explain itself to coding agents.
 
 Galleon guides [three phases of project maturity](../README.md#how-a-project-matures):
@@ -10,8 +10,8 @@ relevant skills supply guidance it still needs. Particular templates remain
 optional because existing agreements may already cover the job.
 
 Start from a real need, such as a workflow you repeatedly explain in sessions.
-Ask: “Should there be a contract here?” Charter helps plan the missing boundary
-and routes the agreed work to the relevant methods. As rules, routes, contracts,
+Ask: “Should there be a contract here?” Galleon-structure helps plan the missing boundary
+and routes the agreed work to scaffold and audit. As rules, routes, contracts,
 and continuation procedures become project-owned records, ordinary requests can
 follow them. The aim is for those records to support routine work even in a fresh
 environment without Galleon skills installed. Check that behavior for the work and
@@ -24,12 +24,12 @@ environment you rely on; adopting files alone does not demonstrate it.
    locations include `.agents/skills/` and `.claude/skills/`, but verify your runtime's
    current support. A directory name alone does not establish compatibility.
 3. Preview copying each complete directory from `skills/` into that destination.
-   Check all nine destination names first, including case-insensitive collisions.
+   Check all four destination names first, including case-insensitive collisions.
    If any target exists, stop before copying anything. Do not overwrite unrelated skills.
 4. After the preview is approved, copy the directories with their local resources.
    Preserve source files and stop on an error; report any partial copy before retrying.
 5. Open a fresh session rooted at the project. Ask it to list the discovered Galleon
-   skills and load Charter's linked guide. Missing entries or resources need diagnosis,
+   skills and load galleon-structure's linked guide. Missing entries or resources need diagnosis,
    not a claim of successful installation.
 
 You can ask an agent to perform these steps with local file access. This is currently
@@ -39,11 +39,11 @@ not recommend using one without checking its behavior.
 
 ## Names and fallback
 
-Default names: `charter`, `scaffold`, `import`, `delegate`, `survey`, `remember`,
-`sync`, `audit`, and `diagnose`.
+Default names: `galleon-structure`, `galleon-scaffold`, `galleon-audit`, and
+`galleon-catalog`.
 
 If those names collide, offer an explicit `gal-` installation. With the user's
-choice, copy to names such as `gal-charter` and change each copied SKILL.md frontmatter
+choice, copy to names such as `gal-galleon-structure` and change each copied SKILL.md frontmatter
 `name` to match. Keep the remainder of the skill and its relative resource paths
 unchanged. Preview every prefixed destination too. Do not switch names silently.
 The new edition has no automated installer yet; this fallback is a documented manual
@@ -51,31 +51,27 @@ or agent-assisted procedure, not a verified new installer feature.
 
 ## First useful job
 
-Ask: "Use charter to plan one small job. Find this project's existing rules first.
+Ask: "Use galleon-structure to propose one small job's structure. Find this project's existing rules first.
 If something important is missing, show me a short contract example and its benefit."
 
 Review the proposed scope and checks. For low-impact work, an explicit instruction
 may suffice. For structural changes, agree on targets, preservation, and recovery
 before writing. Existing project approval rules govern every choice.
 
-Charter's plan should include an execution handoff: the responsible methods,
-prepared inputs, allowed changes, checks, and first next action. For example,
-Scaffold creates agreed missing files, Import applies an existing-context mapping,
-and Sync corrects navigation from established facts. Charter reads the relevant
-available contracts while planning and discloses any unavailable method.
+The accepted shape and work plan should name exact write sets, checks, and
+recovery. For example, galleon-scaffold creates only the approved files,
+records verified state, and hands off to galleon-audit. Galleon-audit then
+checks the result against the accepted plan.
 
-When you authorize execution, the same agent can continue under the selected
-handoff. For example: "Approved, proceed with the handoff." The
-[build handoff](../skills/charter/build-handoff.md) follows your project's development
-workflow for application code. The [structure handoff](../skills/charter/structure-handoff.md)
-assigns exact file-tree and context operations to the relevant Galleon methods.
-A build reads structural guidance only when it needs that work; the job does not
-require every Galleon skill.
+When you approve the plan, galleon-scaffold builds exactly the approved write
+set, runs the project checks, and records verified state. Acceptance remains
+your decision at the audit verdict. A build reads structural guidance only
+when it needs that work; the job does not require every Galleon skill.
 
 ## Continue later
 
-Ask Remember to save verified state at the project's existing owner, then begin a
-fresh session with a plain resume request. Check what that session actually recovered.
+Scaffold records verified state at the project's existing owners as work
+finishes. Then begin a fresh session with a plain resume request. Check what that session actually recovered.
 Capture alone does not prove successful restoration.
 
 To assess independence from Galleon, use an agreed disposable copy and a fresh
@@ -102,7 +98,7 @@ When Python 3 is available, projects can run Galleon's deterministic read-only
 helpers directly without installing external packages:
 
 - **Check Markdown local links**:
-  `python3 skills/sync/scripts/check_links.py --root . <files>`
+  `python3 skills/audit/scripts/check_links.py --root . <files>`
 - **Preview sibling name collisions**:
   `python3 skills/scaffold/scripts/check_collisions.py --parent <target-dir> <proposed-names>`
 - **Capture a file SHA-256 inventory**:
@@ -110,7 +106,7 @@ helpers directly without installing external packages:
 - **Compare a saved inventory**:
   `python3 skills/audit/scripts/file_inventory.py compare --root . --baseline <baseline.json>`
 - **Estimate file reading cost**:
-  `python3 skills/charter/scripts/count_tokens.py <files>`
+  `python3 skills/structure/scripts/count_tokens.py <files>`
 
 These examples use paths from the Galleon repository root; after installation,
 use the helper's actual installed location. Inventory capture prints JSON to

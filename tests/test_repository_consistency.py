@@ -51,7 +51,7 @@ def number(word):
 class RepositoryConsistency(unittest.TestCase):
     def test_tracked_markdown_links_resolve(self):
         files = tracked('*.md')
-        run = subprocess.run([sys.executable, '-B', str(ROOT / 'skills/sync/scripts/check_links.py'),
+        run = subprocess.run([sys.executable, '-B', str(ROOT / 'skills/audit/scripts/check_links.py'),
                               '--root', str(ROOT), *files], capture_output=True, timeout=120)
         self.assertEqual(run.returncode, 0, run.stdout.decode('utf-8', 'replace'))
 

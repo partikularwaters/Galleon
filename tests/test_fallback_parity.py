@@ -22,9 +22,9 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 HELPERS = {
     'inventory': ROOT / 'skills/audit/scripts/file_inventory',
-    'tokens': ROOT / 'skills/charter/scripts/count_tokens',
+    'tokens': ROOT / 'skills/structure/scripts/count_tokens',
     'collisions': ROOT / 'skills/scaffold/scripts/check_collisions',
-    'links': ROOT / 'skills/sync/scripts/check_links',
+    'links': ROOT / 'skills/audit/scripts/check_links',
 }
 NODE = shutil.which('node')
 ARGPARSE_314 = sys.version_info >= (3, 14)

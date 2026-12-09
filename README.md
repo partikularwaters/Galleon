@@ -4,187 +4,153 @@
 
 To the human directing it. To the coding agent working in it. To whoever picks it up next.
 
-Galleon helps a project propose its own working contracts and organize them into a readable file architecture. Purpose, context, decisions, boundaries, and current work become part of the project, available beyond the conversation that created them.
-
-[Start using Galleon →](#start-using-galleon)
+Galleon is a guide kit: four skills, companion guides, and a catalog of studied practices, kept as plain files a coding harness reads and follows. Galleon directs the work but executes none of it. The harness runs the model and its tools, while the project keeps the records, so swapping the provider or the harness leaves the project files standing.
 
 ## The problem: every new session starts behind
 
-Coding agents such as Codex, Claude Code, and Antigravity can help people work on a project. But the project can still lose its working understanding between sessions.
+Coding agents can do real work on a project, but the project can still lose its working understanding between sessions. When the purpose lives in chat history and the rules live in one person's memory, every new session pays to reconstruct them, so the human becomes the recurring source of context: re-explaining what matters, what is settled, and what may change.
 
-When decisions remain in chat histories and important instructions live in someone's memory, a new agent must reconstruct what matters, what is settled, and what it may change. As a result, the human becomes the recurring source of context.
+More capability does not fix that, because a testing skill or a plugin helps with a task while the project itself still needs an account of what it is and how it works. Without that account, each new session spends its first effort rebuilding understanding that should already belong to the project.
 
-Installing another capability or product, such as a testing skill, a plugin, or an agentic framework, can help with a task. But the project still needs a coherent account of its purpose, decisions, and working process. Without that account, each new session spends effort rebuilding understanding that should already belong to the project.
+## The answer: the project files are the framework
 
-## Let the project own its operating model
-
-Galleon guides a project toward its own contracts: where context belongs, who owns a decision, what a job may change, what counts as evidence, and how work continues.
-
-Those contracts live alongside the work, in meaningful folders and readable files.
-
-**The project's file architecture is the agentic framework.**
-
-A folder gives a responsibility a home, while its contract explains the work that belongs there. Routes connect those homes, and plans, results, and state records make decisions and handoffs visible. Together, they give the project a working architecture that both readers can inspect.
+Galleon guides a project toward its own contracts: where context belongs, who owns a decision, what a job may change, what counts as evidence, and how work continues between sessions. Those contracts live beside the work, in named files a human or an agent can inspect.
 
 ```text
-Human:        find the work → inspect/edit its artifacts → decide what proceeds
-                                   │
-                          Project-owned records
-                                   │
-Coding agent: find the owner → read its contract/context → perform bounded work
+Human:        find the work -> inspect its artifacts -> decide what proceeds
+                                  |
+                         Project-owned records
+                                  |
+Coding agent: find the owner -> read its contract -> do bounded work
 ```
 
-Galleon's conceptual foundation is [Interpretable Context Methodology (ICM)](https://arxiv.org/html/2603.16021v2), by Jake Van Clief and David McDermott: filesystem structure, local contracts, and readable handoffs can organize sequential, human-reviewed agent work.
+The foundation is Interpretable Context Methodology (ICM) by Jake Van Clief and David McDermott: filesystem structure, local contracts, and readable handoffs can organize sequential, human-reviewed agent work.
 
-## How a project matures
+| Without project-owned records           | With them                                |
+| --------------------------------------- | ---------------------------------------- |
+| Rules live in chat history and memory   | Rules live in named project files        |
+| Each session re-asks the same questions | A fresh session reads its way in         |
+| The human relaunches context every time | The human reviews decisions and evidence |
+| Agent output is hard to check later     | Every gate leaves an inspectable file    |
 
-Galleon helps a project grow through three phases of increasing independence.
+## Capability is not direction
 
-1. **Discovery and scaffolding: skills are active guides.** When a project lacks working agreements, the relevant skills supply the procedural knowledge for discovering them: ask the human what matters, identify missing boundaries, propose the smallest useful contract, adapt a form, and record evidence. While that knowledge lives only in the skills, the project still depends on their guidance. Particular templates remain optional because existing records or other adequate procedures may already serve the job.
-2. **Self-explanation: the project owns its framework.** Agreed rules, routes, task contracts, and continuation procedures become project-owned records. For example, `AGENTS.md` can hold the working agreement, `CONTEXT.md` can route to owners, and `work/` can hold task contracts. Existing coherent names and homes remain valid. The adopted records explain how to do the work without requiring the original Galleon forms or guides.
-3. **Durability: the scaffolding can step back.** Routine work can follow the project's records through plain requests such as “Continue this project” or “Read CONTEXT.md and fix bug X.” A fresh session without Galleon skills or prior conversation context provides evidence for this independence when it can find the relevant rules, contract, current state, and authorized next action. A bounded task then tests whether those records support actual work. Skills remain available when useful, including for a new boundary, a mapping application, or an audit review.
+Models today are capable because they learned from enormous amounts of real code and real projects, and that training is also what makes their answers sound trustworthy even when the answer is a guess. Ask one for directions and you get a prediction. Some predictions are excellent, some are poor, some are slop, and the model presents both with the same confidence. Galleon puts human expertise and craft first and uses the model to apply them.
 
-These phases describe independence for the work a project actually supports, not a
-required file count or a permanent graduation. A mature project may need discovery
-again when a new responsibility exposes a gap. A small project can explain itself
-with few records, while a larger one may need several distinct owners.
+That expertise lives in the catalog. Its practices come from projects that shipped and maintained real systems, and each one was read at a pinned commit with the marks showing the evidence behind it. When structure faces a gap, it asks the model to find which studied practice fits this project's size, risks, and work shape, and to show the fit so you can judge it yourself. The model still reads, drafts, and checks, but the direction comes from people who did the work before you, in options you can inspect.
 
-The person directing the project remains vigilant, asking: “Should there be a
-contract here?” or “Which workflow am I explaining again each session?” The agent
-can also identify a gap and propose it for review. Galleon-structure helps plan the boundary
-and routes work to the relevant methods. Galleon helps discover the smallest
-arrangement that works and preserve what already does.
+| Asking the model for directions                     | Guiding the model with studied practice              |
+| --------------------------------------------------- | ---------------------------------------------------- |
+| Direction comes from training patterns              | Direction comes from projects read at pinned commits |
+| Quality varies and hides its variance               | Marks, limits, and counter-examples show the support |
+| Generic advice tends to import someone else's shape | Options are filtered by this project's dimensions    |
+| Nothing remains to revisit after the session        | The accepted option is copied in as a project record |
 
-This lifecycle is the intended behavior. The [verification summary](docs/verification.md)
-separates available evidence from the independent observations still needed.
+## How work runs: propose, approve, build, check
 
-## How it works
-
-Start with a real job. Find its inputs and existing owners. Propose any missing boundaries. Review them. Perform the work. Preserve the result and the next action.
+Galleon work moves gate by gate, because each step is judged against the artifact the previous step produced. Structure proposes a shape and stops. Scaffold then builds only the approved plan. And audit checks the work against that plan before recording a verdict. The user accepts or sends work back at every gate, since passing checks supply evidence while acceptance remains a separate human decision.
 
 ```text
-Find the job and existing rules
-  → explain missing boundaries with a small example
-  → agree on the work and checks
-  → perform authorized work
-  → review the result
-  → preserve the next useful starting point
+galleon-structure            galleon-scaffold             galleon-audit
+reads the project     ->     builds only the       ->     checks the work
+proposes the shape           approved write set          against the plan
+        |                            |                           |
+   your approval                 your approval              your verdict:
+                                                              accept / send back
+
+galleon-catalog: called on demand by any of the three when a gap is named.
 ```
 
-For a small, read-only job, your instruction may already provide enough direction.
-When the work expands or crosses an unclear boundary, Galleon explains the gap,
-shows a short template, and asks for the decision that matters. It does not require
-an approval ceremony at every step. Your project's existing requirements still apply.
+| Skill                 | One job                                                                                        | Gate it stops at                     |
+| --------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------ |
+| `galleon-structure` | Find the project's conventions, name its unsettled gaps, propose the smallest justified shape  | Shape approval                       |
+| `galleon-scaffold`  | Build only the approved plan, run project checks, record verified state                        | Plan approval, then handoff to audit |
+| `galleon-audit`     | Check the work clause by clause, verify custom checks before trusting them, record the verdict | Accept or send back                  |
+| `galleon-catalog`   | Return fitting studied options for a named gap, or name the existing contract that covers it   | The user's choice among options      |
 
+Structure starts from the project's own evidence. It reads the conventions file or its equivalent first, then the authority and routing files, then a names-only listing if neither exists. It never needs to read the whole repository to learn how the project names and owns things. Existing project contracts win where they already cover a job. Where none cover it, structure proposes the smallest shape that fits the project's terms, conventions, and patterns, and labels it a proposal until the user approves.
 
-The files make this process inspectable. For a read-only snapshot checker, the plan names its input format, files it may create, no-write behavior, and tests. The human can review those boundaries before implementation. Code and evidence then provide a concrete result to assess; recorded decisions and state tell the next session where to continue.
+## Choose studied paths, not habits
 
-An illustrative small project could look like this:
+Repeated project questions have studied answers. The catalog holds them across eight layers (governance and roles, decisions, contribution, release and change, security reporting, orientation, continuation, and agent instructions), drawn from 57 projects read at pinned commits. Each entry carries marks showing why a practice counts as authority, illustration, or counter-example.
+
+Options come in two labeled kinds: one is evidence-based and the other is a Galleon preference. Observed practice comes from real projects, while a Galleon recommendation offers one refined path per gap beside those options for the user to choose among. A recommendation is proposed only when the gap is named and no project contract already covers it. What the user accepts is copied into the project and becomes its own record, so the work continues without the skill installed.
+
+The catalog ships as a pinned snapshot with a hash per entry. A live check against the catalog home happens only when declared and approved. Offline, freshness is marked unknown. When a newer catalog release exists, a declared live check probes the upstream snapshot first and fetches only the changed entries, with hashes verified before use. Adding studies within the existing layers needs no skill change, so the catalog can keep growing between releases.
+
+## Work survives between sessions
+
+Continuity is a file updated as a side effect of finishing work. One screen is enough:
+
+```text
+Last true: 2026-12-10, commit abc1234
+
+Done (checked)   - 2026-12-10 Added export guard; checked: tests pass.
+Open             - Windows path check fails on network drives. Owner: maintainer.
+Next             - Add a network-drive case to the guard tests.
+Planned          - Ship 1.2 with the guard. Check by: 2027-01-15.
+```
+
+Done lines name the check that verified them. Planned lines carry a check-by date, so stale plans stay visible. The staleness rule belongs to the project: write one in the agent guide, or leave it blank and let readers flag an old stamp. Decisions live in registers by kind, so deprecations, removals, and graduations each get a home a reader can check. Release history lives in release notes, and the state record links to both instead of copying them.
+
+## A small project, shaped
 
 ```text
 project/
-  AGENTS.md             constraints and working agreement
-  CONTEXT.md            routes to the relevant owners
-  work/
-    plan.md             current job, scope, and checks
-    CONTEXT.md          inputs, outputs, and permitted writes
-    result.md           result and evidence
+  AGENTS.md             working agreement and routing
   memory/
-    CONTEXT.md          record and recovery procedure and record owners
-    state.md            decisions, current state, and next action
+    CONTEXT.md          how state is recorded and recovered
+    state.md            done, open, next, planned
+  docs/
+    decisions/
+      deprecations.md   per-kind decision register
+  work/                 one folder per non-trivial change, when work starts
   src/                  native application code
   tests/                native tests
 ```
 
-These names are examples. Existing homes can remain authoritative; useful routing does not require competing copies or a universal skeleton.
+This tree is one worked example. Existing homes stay authoritative where they already work. Structure proposes the smallest arrangement the job earns, and the user approves it before anything is created.
 
-### Four skills, one chain
+## Deterministic helpers, when checks must be mechanical
 
-Galleon provides four skills. Structure proposes the shape and stops for approval. Scaffold builds only the approved plan and records state. Audit checks the work against the plan and stops for the accept-or-send-back verdict. Catalog is not a stage: the other skills invoke it on demand for a named gap, and the user chooses among its studied options.
+Skills carry the judgement calls, while mechanical checks belong to scripts and project tests, because a check that must always hold should not depend on a model remembering it. Four optional, dependency-free helpers (Python 3, with Node.js 22+ equivalents) cover the checks projects reach for most:
 
-| Skill | Method and boundary |
-| --- | --- |
-| `galleon-structure` | Read the project, name unsettled gaps, propose the smallest justified shape, stop for approval. |
-| `galleon-scaffold` | Build only the approved plan at declared homes, run project checks, record verified state, hand off to audit. |
-| `galleon-audit` | Check work clause by clause against the accepted plan, verify custom checks before trusting them, record the verdict, stop for accept or send-back. |
-| `galleon-catalog` | Return fitted studied options for a named gap from bundled entries, or name the existing contract that already covers it. |
+| Helper            | Home      | What it proves                                   |
+| ----------------- | --------- | ------------------------------------------------ |
+| Token estimator   | structure | Approximate reading cost of named files          |
+| Collision preview | scaffold  | Whether proposed sibling names are already taken |
+| File inventory    | audit     | Which selected files changed, by SHA-256         |
+| Link checker      | audit     | Whether named local Markdown targets exist       |
 
-Installing a skill does not authorize a change; a missing boundary calls for a proposal or a stop.
-Passing checks supplies evidence; human acceptance remains a separate decision at every gate. Scaffold records verified state; a fresh session recovers it through the
-project's own procedure.
+Helpers report evidence, but they approve nothing, so acceptance still comes from the audit verdict and your decision. Custom checks beyond these follow the guide owned by `galleon-audit`, which means the script and its output save with the work and print their evidence for anyone to inspect. The audit re-runs each script and runs a negative check before anyone trusts it, and a check that cannot run is recorded as UNKNOWN with the exact command and reason.
 
-## A plain request or a skill invocation
+## Evidence and limits
 
-Once the project explains its working process, a person can ask for work in ordinary language or invoke a relevant skill. Either path should lead to the project's records and applicable contracts.
+The four-skill edition completed an end-to-end chain proof in December 2026 on a disposable project. Structure proposed a shape after a catalog lookup, scaffold built exactly the approved write set, and an independent audit passed every clause. You gated live at all three approvals.
 
-```text
-“Continue this project.” ───┐
-                            ├─→ project records and contracts
-“Use galleon-structure to plan…” ─────┘        → scoped work and review
-```
-
-A testing skill can help an agent write test cases, while a plugin might give it access to an issue tracker. But the project's purpose and working agreement need a durable home as those capabilities change. Galleon helps establish that home in the project's own records.
-
-With a skill invocation, the agent brings a reusable method to the job. With an ordinary request, it can follow the project's own instructions without the person remembering every external skill's name. Either way, the project supplies the applicable context and boundaries.
-
-Both paths draw on the same visible authority. The human can inspect and revise it. A capable coding agent can navigate it. That shared operating model gives each new session a starting point it can verify.
-
-## Built to outlast the current tool
-
-As models, runtime products, and agentic frameworks change, a project with readable contracts, clear ownership, and recorded state gives new tools something coherent to inherit.
-
-The goal is a working practice in which plain English requests lead coding agents to a clear project map and contextualized contracts. As the project becomes able to support routine work through its own records, the external scaffolding of skills can step back, returning when useful for a new boundary, reorganization, review, or diagnosis.
-
-The folders and files remain the project's authoritative record of its work. They can be maintained, reviewed, and carried into another tool. The operating model stays available for humans and agents to understand and adapt.
-
-That is the durability Galleon works toward: a project that can carry its understanding forward, with less dependence on any one conversation or product. It still needs human judgment and maintenance, so its structure must make that work visible.
-
-## Why “Galleon”
-
-Galleon grew out of Banka, named for a small boat. The new name keeps the family but changes what the vessel stands for. In Galleon, the ship is the project itself. Its purpose, decisions, boundaries, and current state are the cargo. The people and coding agents working in it are the crew, and they change from one session to the next. What matters is that the project carries its own understanding through those changes, so whoever comes aboard next inherits a project, not a transcript.
-
-The name isn’t about size. A galleon suggests something large, but Galleon starts from the smallest structure that works and adds only what real work earns. The nautical language stops at the name: the skills and records use plain words, so that the human and the agent read the same thing.
-
-*Let tools evolve. Keep the project intelligible.*
-
+The proof covers one synthetic project and one run, so read it as a strong signal rather than proof for every project. Its first audit pass ran at a weaker separation tier (same model, fresh session for builder and checker), and a rerun on a different model passed at the stronger tier. Free endpoints froze repeatedly during the proof because free allowances ran out, which is why long sessions now get a one-line probe first. Earlier editions recorded 99 automated tests, helper parity results, and three CLI continuation trials, and those results qualify the helper scripts (which moved unchanged into this edition) without qualifying the new skills as bootstrap evidence. An independent unfamiliar-reader trial against the shipped kit is still pending, and detail and limits live in [Verification and limits](docs/verification.md).
 
 ## Start using Galleon
-
-The core skills are pure Markdown files; they do not require Python, runtime
-frameworks, or external dependencies. For projects that want deterministic local
-checks, four optional, dependency-free Python 3 helper scripts are bundled with
-the skills (token estimation in structure, collision previews in scaffold, file
-inventories and link verification in audit). If Python is absent, every helper also ships as a Node.js 22+
-script with the same arguments and output; otherwise agents use their own file tools or
-standard shell commands and report the check as manual. PowerShell versions are planned but not yet available.
 
 Clone or download this repository. Then ask your coding agent:
 
 ```text
 Read docs/getting-started.md. Preview installing Galleon's four skills in this
 project's supported skill directory. Stop on existing names, do not replace them.
-After installation, show what was installed
-and how to start a fresh session that can discover it.
+After installation, show what was installed and how to start a fresh session
+that can discover it.
 ```
 
-The [getting-started guide](docs/getting-started.md) explains installation,
-plain names, stop-on-collision, and a first task. Agent-assisted
-installation still needs your review of the proposed destination and any permissions.
+Then give it one real job. Structure will propose, you will approve or send back, scaffold will build only what was approved, and audit will check the result before you accept it.
 
-Browse the [forms and guidance](docs/resources.md) when your project needs a
-starting point. Existing project agreements remain authoritative; the templates
-are optional resources, not a required file tree.
+Installation is manual or agent-assisted today; there is no one-command installer. [Getting started](docs/getting-started.md) covers names, collisions, and first use. [Forms and guidance](docs/resources.md) maps each need to its owning skill and companion files.
 
-## Help strengthen Galleon
+## Why "Galleon"
 
-Try one small job, report what happened, or improve a guide or template.
-[CONTRIBUTING.md](CONTRIBUTING.md) explains how to help, including independent verification.
+Galleon grew out of Banka, named for a small boat. The new name keeps the family but changes what the vessel stands for. In Galleon, the ship is the project itself. Its purpose, decisions, boundaries, and current state are the cargo. People and coding agents are the crew, and they change from session to session. What matters is that the project carries its own understanding through those changes, so whoever comes aboard next inherits a project, not a transcript.
 
-The [verification summary](docs/verification.md) separates earlier engineering evidence
-from the new edition's verification status. The four-skill edition completed an end-to-end chain proof on a disposable
-project in December 2026; `docs/verification.md` records its results and limits,
-including a brief summary of the superseded edition's trials.
+The name is not about size, because Galleon starts from the smallest structure that works and adds only what real work earns. The nautical language stops at the name: the skills and records use plain words, so human and agent read the same thing.
 
-Original work is [MIT licensed](LICENSE). ICM is the conceptual precedent, not a claim
-of universal runtime compatibility. No version tag or release archive has been published
-for this edition.
+*Let tools evolve. Keep the project intelligible.*
+
+Original work is [MIT licensed](LICENSE). ICM is the conceptual precedent, not a claim of universal runtime compatibility. No version tag or release archive has been published for this edition.

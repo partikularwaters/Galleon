@@ -30,14 +30,15 @@ A Galleon recommendation is proposed only when the gap is part of the user's nam
 ## Lookup order
 
 1. Read the bundled snapshot in `entries/` by default.
-2. Read from the live versioned catalog home only when the check is declared and the user approves it. Record the entry commit and the URL used.
-3. When the live home is unavailable, the user does not approve the check, or there is no network, read the bundle and mark freshness UNKNOWN when it cannot be checked.
-4. Never fetch silently.
-5. Treat the bundle as a pinned snapshot. Rebuilds refresh it. Hand edits never do.
+2. Freshness probe, only when declared and user-approved: fetch the upstream `snapshot.md` from the live home at the resolved ref (latest release tag by default; branch head only when declared). Compare the source commit and per-entry hashes. Report current, newer studies available (changed and new entries listed), or unreachable with freshness UNKNOWN.
+3. Fetch changed or new entries only on approval, at the pinned commit from the probe. Verify each against its upstream hash before use, and cite the commit, URL, and hash in the answer.
+4. When the live home is unavailable, the user does not approve the check, or there is no network, read the bundle and mark freshness UNKNOWN when it cannot be checked.
+5. Never fetch silently.
+6. Treat the bundle as a pinned snapshot. Rebuilds refresh it. Hand edits never do.
 
 ## Snapshot discipline
 
-`reference/snapshot.md` records the source URL, the commit SHA, the copy date, and a hash per entry. Hashes are SHA-256. When a bundled entry's hash does not match the snapshot, flag the entry stale and say so in the answer.
+`reference/snapshot.md` records the source URL, the commit SHA, the copy date, and a hash per entry. Hashes are SHA-256. When a bundled entry's hash does not match the snapshot, flag the entry stale and say so in the answer. New samples, entries within the eight layers, and entry revisions are data updates. They need no skill change. A new layer, dimension, or mark, a snapshot-format change, or a new entry path convention does require a skill revision.
 
 ## Reading entries
 

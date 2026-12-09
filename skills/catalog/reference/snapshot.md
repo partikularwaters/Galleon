@@ -4,6 +4,8 @@
 - Source commit SHA: a7edb8e55f9865b8d48b70a88325dee704b2727a
 - Copy date: 2026-12-10
 - Hash algorithm: SHA-256
+- Live home: https://github.com/partikularwaters/Galleon (path: skills/catalog/)
+- Live ref: latest release tag (branch head only when declared)
 - Bundled files: method (reference/method.md) plus the 8 entries below
 - Samples are not bundled. Entries name samples without paths; sample files live at the catalog home.
 - Bundled entries differ from the source entries only by sample-path prefix removal (names only).

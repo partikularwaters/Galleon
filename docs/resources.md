@@ -14,7 +14,6 @@ approval steps.
 | --- | --- |
 | Propose structure, or name an unsettled gap | [galleon-structure](../skills/structure/SKILL.md), [shape guide](../skills/structure/guide.md), and [examples](../skills/structure/examples/compact.md) |
 | Build the approved plan | [galleon-scaffold](../skills/scaffold/SKILL.md) and its conditional references: [agency](../skills/scaffold/reference/agency.md), [handoff](../skills/scaffold/reference/handoff.md), [import](../skills/scaffold/reference/import.md) |
-| Apply an accepted mapping | [import reference](../skills/scaffold/reference/import.md) |
 | Check work against the plan | [galleon-audit](../skills/audit/SKILL.md) and the [custom-scripts guide](../skills/audit/reference/custom-scripts-guide.md) |
 | Look up a studied path for a named gap | [galleon-catalog](../skills/catalog/SKILL.md), bundled [entries](../skills/catalog/entries/decisions/per-kind-registers.md), [method](../skills/catalog/reference/method.md), and [snapshot](../skills/catalog/reference/snapshot.md) |
 | Estimate reading cost | [token estimator guide](../skills/structure/token-count.md) |
@@ -35,7 +34,7 @@ ladder or an exhaustive taxonomy.
 
 For a new small project needing continuity, compact memory is the
 recommended starting proposal. For an existing project, prefer its
-established owners. Split capture and restore procedures only when
+established owners. Split recording and recovery procedures only when
 different inputs, rules, or maintenance justify it. The structure guide
 shows concrete layouts through its examples without requiring their
 application.

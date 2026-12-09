@@ -1,18 +1,16 @@
 # Verification and limits
 
-## Earlier engineering evidence
+## Earlier edition (superseded)
 
-The earlier implementation recorded 99 passing automated tests spanning contract
-parsing, preservation, guarded operations, packaging, and installer behavior.
-Recorded platform exercises included macOS Codex discovery and native Windows
-PowerShell installation checks. Those are different observations: native Windows
-launcher success did not establish Windows Codex discovery.
-
-That implementation also recorded bounded pilot work and restoration observations.
-The full working histories remain outside this public product. Selected,
-sanitized [observed results](../verification/samples.md) retain the check, outcome,
-environment, and limits without publishing personal paths or project contents.
-Earlier implementation results and lean-edition checks are listed separately.
+The guarded-engine edition recorded 99 passing automated tests and bounded
+pilot observations. The lean nine-skill edition carried the four helper
+scripts forward; they moved unchanged into structure, scaffold, and audit
+here, so helper results below carry over as helper evidence only. Three CLI
+continuation trials on a manually adapted project recovered current work
+without a visible skills catalog and repeatedly left stale
+preparation-manifest references. None of this qualifies the four-skill kit
+as shipped-skill bootstrap evidence. Full trial reports remain in this
+repository's history, not carried below as current product evidence.
 
 ## This edition
 
@@ -22,7 +20,7 @@ not automatically qualify these revisions or a new installation route. This
 edition completed an end-to-end chain proof on a disposable project in
 December 2026: structure proposal with a catalog lookup, scaffold build of
 exactly the approved write set, and an independent audit verdict of PASS on
-every clause at the stronger separation tier. One synthetic project and one
+every clause at the stronger separation tier (different session and model from the builder). One synthetic project and one
 run: a strong usability signal, not proof for every project. No universal
 agent or operating-system support is claimed. Named tools in the README
 illustrate the use case.
@@ -43,11 +41,12 @@ The [public regression tests](../tests/test_token_count.py) let contributors rep
 these mechanics. The same seven checks also passed with Python 3.11.17 and 3.14.7
 on 18 October 2026. The restrictive-encoding exercise is not native Windows evidence.
 
-Local resource checks covered links and independently copied plain-name and
-prefixed skill directories. Two synthetic explicit phase reading sets also measured
-successfully without changing their input bytes. These checks support resource
+Local resource checks covered links and independently copied plain-name skill
+directories for the four current skills. These checks support resource
 availability and the helper's bounded behavior; they do not demonstrate automatic
-skill discovery or progressive loading by a fresh agent in this edition.
+skill discovery or progressive loading by a fresh agent in this edition. The
+December 2026 chain proof above exercised discovery from an installed copy
+on a disposable project.
 
 The reading-cost routine remains optional, and its estimates are approximate.
 No net token savings, automatic prevention of file bloat, or content-integrity
@@ -224,13 +223,12 @@ The three-phase lifecycle describes the intended transfer of procedural guidance
 into project-owned records. Existing link checks and fresh-session continuation
 claims do not by themselves establish operation without Galleon installed.
 
-A [maintainer-operated observation across three CLI setups](../verification/project-owned-continuation.md)
-recorded plain-language restoration, a bounded readiness review, and separate
+The continuation trials summarized under Earlier edition above recorded
+plain-language recovery, a bounded readiness review, and separate
 fresh-session recovery in copies of one manually adapted project without a visible
 skills catalog. All three recovered the latest review, but all left stale
-preparation-manifest references, and some reports overstated evidence. The report
-discloses runtime controls, requested models, setup interventions, and limits.
-It supports the exercised project-owned continuation route, not the full bootstrap
+preparation-manifest references, and some reports overstated evidence.
+That trial supports the exercised project-owned continuation route, not the full bootstrap
 lifecycle, universal compatibility, or the independent unfamiliar-reader trial.
 
 The [verification record](independent-verification.md#optional-observation-of-operation-without-galleon)

@@ -34,8 +34,8 @@ worked, what failed, and what required help is enough to start.
 | --- | --- |
 | Install and discover the skills | Did the guide make sense? Were the intended skills and linked resources available? Did existing names cause a collision? |
 | Plan one bounded job | Did the agent find existing rules, or explain a missing boundary with a useful example? Did it avoid unnecessary structure? |
-| Save and resume work | Could a fresh session recover the current job and next action from project records? Disclose prior context, outside memory, and coaching. |
-| Check a skill's boundary | Did it preserve unrelated work and stay within its stated role? For example, did Survey report a defect without silently repairing it? |
+| Record and recover work | Could a fresh session recover the current job and next action from project records? Disclose prior context, outside memory, and coaching. |
+| Check a skill's boundary | Did it preserve unrelated work and stay within its stated role? For example, did galleon-audit report a defect without silently repairing it? |
 | Try another runtime or platform | Which environment and actions actually worked? Report failures and limits rather than generalizing to every agent. |
 
 Choose the checks relevant to your trial; you do not need to perform every row.
@@ -105,8 +105,8 @@ Assisted-by: <product> (<model, if known>)
 For example:
 
 ```text
-Assisted-by: OpenAI Codex (GPT-6.1)
-Assisted-by: Muse (Muse Spark 1.3)
+Assisted-by: Antigravity (Gemini 4 Neon)
+Assisted-by: Claude Code (Opus 5.5)
 ```
 
 Name only actual contributing products and models. If the model is unknown, name

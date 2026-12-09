@@ -37,17 +37,18 @@ an agent-assisted or manual installation, not a tested one-command installer.
 Generic unattended skill installers may overwrite collisions, so this guide does
 not recommend using one without checking its behavior.
 
-## Names and fallback
+## Names and collisions
 
 Default names: `galleon-structure`, `galleon-scaffold`, `galleon-audit`, and
 `galleon-catalog`.
 
-If those names collide, offer an explicit `gal-` installation. With the user's
-choice, copy to names such as `gal-galleon-structure` and change each copied SKILL.md frontmatter
-`name` to match. Keep the remainder of the skill and its relative resource paths
-unchanged. Preview every prefixed destination too. Do not switch names silently.
-The new edition has no automated installer yet; this fallback is a documented manual
-or agent-assisted procedure, not a verified new installer feature.
+If a destination name already exists, stop before copying anything. Do not
+overwrite unrelated skills. Rename a copy only by explicit user choice, and
+change its copied SKILL.md frontmatter `name` to match the installed
+directory. Keep the remainder of the skill and its relative resource paths
+unchanged. Preview every renamed destination too. Do not switch names
+silently. There is no automated installer; installation is a manual or
+agent-assisted procedure with your review.
 
 ## First useful job
 

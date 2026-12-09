@@ -8,6 +8,8 @@
 | Skill instructions | `skills/<name>/SKILL.md` |
 | Structure guidance and examples | [Structure guide](skills/structure/guide.md) |
 | Catalog entries and method | [Catalog](skills/catalog/SKILL.md) and [snapshot](skills/catalog/reference/snapshot.md) |
+| Scaffold references | [agency](skills/scaffold/reference/agency.md), [handoff](skills/scaffold/reference/handoff.md), [import](skills/scaffold/reference/import.md) |
+| Audit guide and helpers | [Custom-scripts guide](skills/audit/reference/custom-scripts-guide.md); helper guides ship with the structure, scaffold, and audit skills |
 | Evidence and limits | [Verification](docs/verification.md) |
 | Contributing | [CONTRIBUTING.md](CONTRIBUTING.md) |
 

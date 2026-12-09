@@ -8,6 +8,9 @@ Use a disposable project and redact personal details before sharing.
 - Small task:
 - Installation steps actually followed:
 - Were the four Galleon skills discovered, and did the structure guide load?
+- Did scaffold load its conditional references only when their conditions applied?
+- Did audit load the custom-scripts guide before relying on any script?
+- Did structure invoke the catalog for a named gap, and did the answer respect an existing contract?
 - Did the agent find existing rules or explain a missing boundary with an example?
 - What work was authorized, and what changed?
 - Checks and observed results:

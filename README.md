@@ -90,7 +90,7 @@ project/
     CONTEXT.md          inputs, outputs, and permitted writes
     result.md           result and evidence
   memory/
-    CONTEXT.md          capture/resume procedure and record owners
+    CONTEXT.md          record and recovery procedure and record owners
     state.md            decisions, current state, and next action
   src/                  native application code
   tests/                native tests
@@ -110,7 +110,7 @@ Galleon provides four skills. Structure proposes the shape and stops for approva
 | `galleon-catalog` | Return fitted studied options for a named gap from bundled entries, or name the existing contract that already covers it. |
 
 Installing a skill does not authorize a change; a missing boundary calls for a proposal or a stop.
-Passing checks supplies evidence; human acceptance remains a separate decision at every gate. Capture records verified state; restoration follows the
+Passing checks supplies evidence; human acceptance remains a separate decision at every gate. Scaffold records verified state; a fresh session recovers it through the
 project's own procedure.
 
 ## A plain request or a skill invocation
@@ -162,13 +162,13 @@ Clone or download this repository. Then ask your coding agent:
 
 ```text
 Read docs/getting-started.md. Preview installing Galleon's four skills in this
-project's supported skill directory. Stop on existing names, do not replace them,
-and offer the gal- prefix if needed. After installation, show what was installed
+project's supported skill directory. Stop on existing names, do not replace them.
+After installation, show what was installed
 and how to start a fresh session that can discover it.
 ```
 
 The [getting-started guide](docs/getting-started.md) explains installation,
-plain names and the explicit `gal-` fallback, and a first task. Agent-assisted
+plain names, stop-on-collision, and a first task. Agent-assisted
 installation still needs your review of the proposed destination and any permissions.
 
 Browse the [forms and guidance](docs/resources.md) when your project needs a
@@ -181,13 +181,9 @@ Try one small job, report what happened, or improve a guide or template.
 [CONTRIBUTING.md](CONTRIBUTING.md) explains how to help, including independent verification.
 
 The [verification summary](docs/verification.md) separates earlier engineering evidence
-from the new edition's verification status. [Selected, sanitized results](verification/samples.md)
-report observed checks and their limits without publishing working histories or personal paths.
-The four-skill edition completed an end-to-end chain proof on a disposable
-project in December 2026; `docs/verification.md` records its results and limits.
-The [project-owned continuation report](verification/project-owned-continuation.md)
-records three CLI trials without a visible skills catalog, including successful
-recovery and the evidence and capture defects that remained.
+from the new edition's verification status. The four-skill edition completed an end-to-end chain proof on a disposable
+project in December 2026; `docs/verification.md` records its results and limits,
+including a brief summary of the superseded edition's trials.
 
 Original work is [MIT licensed](LICENSE). ICM is the conceptual precedent, not a claim
 of universal runtime compatibility. No version tag or release archive has been published

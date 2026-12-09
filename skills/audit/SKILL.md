@@ -1,42 +1,72 @@
 ---
-name: audit
-description: Assess whether a named project structure supports its promised job.
+name: galleon-audit
+description: After scaffold hands off, check the work against the accepted plan and its contracts. Record the verdict and stop for the user's accept-or-send-back decision.
 ---
 
 # Audit
 
-One job: Test a named promise about project navigation or workflow.
+This skill runs after galleon-scaffold hands off the completed work. It checks the work against the accepted plan and its contracts. It records the verdict and stops at the verdict gate. The user accepts the work, which ends the run, or sends it back to galleon-scaffold. Nothing proceeds past the verdict without the user. This skill never repairs, fixes, or accepts the work it checks.
 
-First read the project's entry instructions and relevant records. Find the owner
-of this job and inspect the current files; check Git status when Git is available.
-Read only what the task needs. Existing project rules and human authorization govern
-scope. A skill invocation is not permission to overwrite files or invent approval.
+Companion file beside this skill: [reference/custom-scripts-guide.md](reference/custom-scripts-guide.md).
 
-If an important boundary is missing, explain it in plain language, give a small
-concrete example, describe the benefit and tradeoff, and offer proportionate choices.
-Use existing homes and rules when they suffice. Do not stop repeatedly for decisions
-already covered by the current agreement. Resolve unclear authority before consequential
-writes. Keep proposed behavior, observed checks, and accepted work distinct.
+## Read order
 
-1. Name the promise, real job, relevant owners, report location, and permitted inspection or disposable checks. Keep scope bounded.
-2. Walk the relevant routes and identify inputs, allowed writes, outputs, and human decisions. Compare declared behavior with actual observation.
-3. Use a small representative check before proposing a broader exercise. Independent fresh-session claims require actual independent evidence; do not simulate independence with chat recall.
-4. Report defects, supported claims, evidence source, and remaining limits. Do not launch sessions or plant changes in a live project without authorization.
+1. Resolve the accepted plan, its acceptance identity, and the contracts the plan names. Read only the records the plan names.
+2. Check the required inputs: the accepted plan, the named baseline, the changed paths, and the evidence homes. Record a missing input instead of filling it in. Prove the evidence home is writable with one scratch file before relying on it. Remove the scratch file after the probe.
 
-Boundaries: Live repairs, invented observations, accepting results, or requiring a universal test ceremony.
+## Checking the work
 
-## Project inputs and conditional resources
+Map the work and its evidence to the accepted plan clause by clause. Evidence governs every clause:
 
-Always resolve the named promise, actual job, relevant owners, report location, and permitted inspection or disposable checks.
-Use the project's existing contract and forms first. If they adequately cover the
-job, skip Galleon's alternative templates and work within those boundaries.
+- Compare the actual diff against the clause's assigned scope.
+- Read test output instead of summaries.
+- Check the builder's report against the diff.
 
-| When | Read | Use it to |
-| --- | --- | --- |
-| A named preservation or drift question needs byte evidence and no adequate project command exists | [optional file inventory](file-inventories.md) | Capture or compare explicit files without saving, restoring, or inferring acceptance. |
-| An observation needs a starting form and no local form suffices | [promise observation](_templates/promise-observation.md) | Name the expected and observed behavior and its evidence limits. |
-| The specific promise concerns independent session navigation | [resume route](examples/resume-route.md) | Design a bounded resume observation without claiming it occurred. |
+Record each clause as pass, fail, or UNKNOWN with its evidence. Completed checks are never recorded as accepted work.
 
-Do not load every verification example or turn one promise into a universal audit ceremony.
-Read only relevant sections and examples. Adapt optional forms at existing owners;
-a bundled resource does not grant write authority or replace a project agreement.
+When a check fails or finds something, explain why inside this skill. The explanation does not repair the work. Findings return to galleon-scaffold through the verdict, or to the user when the verdict needs a trade-off decision.
+
+## Custom verdict scripts
+
+The guide at [reference/custom-scripts-guide.md](reference/custom-scripts-guide.md) belongs to this skill. Read the whole guide before writing or accepting a custom verdict script. Read it before trusting a scaffold custom check.
+
+Verify every custom script the verdict relies on:
+
+- Map the script to one contract clause.
+- Read the script for hidden passes, hardcoded expected outputs, undeclared writes, undeclared network use, and missing evidence fields.
+- Check that the saved script hash matches the hash in the evidence block.
+- Re-run the script at the same commit and inputs, then compare the new output with the saved output.
+- Run a negative check in a temp subfolder under the evidence home, and remove the subfolder after the check.
+
+If the negative check cannot run, or the harness cannot run scripts, mark the script verdict UNKNOWN and do not trust saved output. Record the verification in the audit verdict: script path, hash, clause, static review, re-run result, negative check result, trust status, and limits. The user decides contested verdicts.
+
+## Verdict
+
+Persist the verdict record to the declared record home when the project has one. Otherwise present it as a chat draft and record the reviewed text's digest at acceptance.
+
+The verdict record holds:
+
+- **Clause results.** Each plan clause with its pass, fail, or UNKNOWN result and its evidence.
+- **Script verifications.** Path, hash, clause, static review, re-run result, negative check result, trust status, and limits for each custom script.
+- **Unresolved findings.** What failed, what stayed UNKNOWN, and what each explanation covered.
+- **Next human decision.** Accept the work, which ends the run, or send it back to galleon-scaffold.
+
+Stop at the verdict gate with the findings named. Stop on a missing input, a missing evidence home, or a harness that cannot produce checkable evidence. Record UNKNOWN instead of guessing.
+
+## Separation
+
+Separation is an execution choice the user makes at each gate. It recommends a level rather than picking a product. This skill must not run in the session that did the work. A different model or runtime is preferred. Independent authorship applies to its verdict scripts.
+
+## Exclusions
+
+This skill does not:
+
+- repair or auto-fix the work it checks;
+- redesign the accepted plan or shape; the work goes back to scaffold instead;
+- accept work on the user's behalf;
+- run a sync or reconcile stage;
+- write anywhere outside its verdict and evidence at declared homes;
+- add modes across write authorities;
+- trust saved script output without the verification above.
+
+Outputs: the verdict record with clause results, script verifications, unresolved findings, and the next human decision. Stop with the verdict, the named findings, and the user's accept-or-send-back decision.

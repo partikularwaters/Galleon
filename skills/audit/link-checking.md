@@ -5,7 +5,7 @@ This helper checks that mechanical fact so the agent can focus on whether the ro
 also points to the right owner and explains the right next action.
 
 Use the project's existing command when it already does the job. Otherwise, this
-small Python 3.9+ helper, with a Node.js fallback, is available beside Sync. It reads explicitly named UTF-8
+small Python 3.9+ helper, with a Node.js fallback, is available beside this skill. It reads explicitly named UTF-8
 Markdown documents and inspects their local targets; it never repairs links, scans
 the whole repository, fetches URLs, or approves work. Core Galleon skills do not
 require Python or this helper.
@@ -23,7 +23,6 @@ differently. Node.js cannot see the original bytes of an argument that is not va
 UTF-8, so it stops with status 2 for any argument containing U+FFFD. With no runtime,
 open each named document with the agent's own file tools, confirm its local targets
 exist, and report that this was a manual check that applied none of the parser's rules.
-PowerShell versions are planned but not yet available.
 
 ## Choose the scope
 

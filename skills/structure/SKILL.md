@@ -7,7 +7,7 @@ description: Read a project's router and records, then propose where each fact l
 
 This skill runs once. It reads the project and presents the shape proposal below. It stops for the user's approval, then hands off to galleon-scaffold. Nothing proceeds past a decision without the user. It creates no project artifacts before approval.
 
-Companion files beside this skill: [guide.md](guide.md) and [examples/](examples/).
+Companion files beside this skill: [guide.md](guide.md) and [examples/](examples/). The [token estimator](token-count.md) estimates reading cost.
 
 Principles bind the proposal. The project's own conventions fill its names, homes, and forms.
 
@@ -42,7 +42,7 @@ Keep settled owner choices apart from proposals. For a missing boundary, recomme
 
 ## Custom read scripts
 
-Script practice is owned by galleon-audit. Cross-skill reference: `skills-kit/audit/reference/custom-scripts-guide.md`.
+Script practice is owned by galleon-audit. Cross-skill reference: `../audit/reference/custom-scripts-guide.md`.
 
 Before writing or running a custom read script, read guide sections 1 to 7, 10 to 12, and the structure example.
 

@@ -1,6 +1,6 @@
 # Optional sibling-name preview
 
-Before creating `memory/` or registering a skill named `charter`, check whether that
+Before creating `memory/` or registering a new skill, check whether that
 name is already occupied. A similarly spelled name may also collide on a different
 filesystem. This helper previews those facts without creating or replacing anything.
 
@@ -15,21 +15,21 @@ Core Galleon skills do not require it.
 `scripts/check_collisions.mjs` (Node.js 22+) takes the same arguments, returns the same
 exit codes, and prints the same report as the Python script under Python 3.14. Prefer
 Python, then Node.js; install nothing just to run a preview. For example,
-`node skills/scaffold/scripts/check_collisions.mjs --parent .agents/skills --json charter scaffold`.
+`node skills/scaffold/scripts/check_collisions.mjs --parent .agents/skills --json galleon-structure galleon-scaffold`.
 Case folding is reproduced from Python's, not independently specified, and each runtime
 uses its own Unicode data. Python 3.14 uses Unicode 16, while Node.js 22.23.3 uses
 Unicode 17, so a character assigned after Unicode 16 may compare differently. Node.js
 cannot see the original bytes of an argument that is not valid UTF-8, so it stops with
 status 2 for any argument containing U+FFFD. If no runtime exists, list the parent with
 the agent's own file tools and compare names by eye, saying that the check was manual
-and did not apply the folding policy. PowerShell versions are planned but not yet available.
+and did not apply the folding policy.
 
 ## Select a parent and names
 
 From the source repository, for example:
 
 ```sh
-python3 skills/scaffold/scripts/check_collisions.py --parent .agents/skills --json charter scaffold
+python3 skills/scaffold/scripts/check_collisions.py --parent .agents/skills --json galleon-structure galleon-scaffold
 ```
 
 Use the script's actual installed location after installation. The parent can be an
@@ -41,7 +41,7 @@ inaccessible listing makes the check incomplete.
 Proposed names are simple siblings, such as `work-contract.md` or `memory`. Nested
 paths like `memory/state.md` are not accepted by this preview. The project determines
 which names to propose and whether their creation is authorized; the script does
-not infer Galleon's nine names or any required project structure.
+not infer Galleon's four skill names or any required project structure.
 
 An absent parent is reported as absent when its existing ancestry is safe. The
 helper does not create it. This is useful for a proposed new collection, but it
@@ -59,7 +59,7 @@ A shortened illustrative report for an existing conflicting name:
   "proposed_count": 1,
   "siblings_checked": 3,
   "occupied": [
-    {"name": "charter", "existing": "Charter", "kind": "equivalent"}
+    {"name": "galleon-structure", "existing": "Galleon-Structure", "kind": "equivalent"}
   ],
   "duplicates": [],
   "invalid": [],
@@ -86,7 +86,7 @@ JSON escapes Unicode for reliable transport; parsing restores the original names
 ## Portable comparison policy
 
 The helper compares Unicode NFC-normalized names after case folding. For example,
-`Charter` and `charter` are potential equivalents, as are composed and decomposed
+`Galleon-Structure` and `galleon-structure` are potential equivalents, as are composed and decomposed
 spellings of `café`. This conservative policy helps spot portability problems;
 it does not emulate every filesystem. Some systems permit distinct names that it
 flags. Explain that distinction and follow the project's naming policy.

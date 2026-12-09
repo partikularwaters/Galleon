@@ -59,7 +59,7 @@ The catalog invents no entry, sample, mark, or path. A missing entry is stated a
 
 ## Scripts boundary
 
-This skill reads section 11 of `skills-kit/audit/reference/custom-scripts-guide.md` and no other section of it. It writes no scripts and prescribes none. Verdict scripts and working scripts stay with their owning skills under that guide.
+This skill reads section 11 of `../audit/reference/custom-scripts-guide.md` and no other section of it. It writes no scripts and prescribes none. Verdict scripts and working scripts stay with their owning skills under that guide.
 
 ## Separation
 

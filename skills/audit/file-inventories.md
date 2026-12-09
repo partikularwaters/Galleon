@@ -21,7 +21,7 @@ A baseline captured by one runtime compares under the other. Node.js cannot see 
 original bytes of an argument that is not valid UTF-8, so it stops with status 2 for any
 argument containing U+FFFD. If neither runtime exists, compare the few named files with
 the agent's own file tools and report that this was a manual check, not a hash
-comparison. PowerShell versions are planned but not yet available.
+comparison.
 
 ## Choose what to check
 

@@ -12,6 +12,7 @@ Companion files beside this skill, in `reference/`:
 - [agency.md](reference/agency.md): loaded only when the accepted plan selects the full agency arrangement.
 - [handoff.md](reference/handoff.md): the conditional worker procedure.
 - [import.md](reference/import.md): the accepted mapping application.
+- [collision-checking.md](collision-checking.md): previews sibling-name collisions before creation.
 
 ## Read order
 
@@ -51,7 +52,7 @@ Finishing the work includes capturing verified current state at the project's ex
 
 ## Custom working checks
 
-Project tests and build checks run first while the work is done. Only when project checks are missing or cannot run, read sections 1 to 6, 8, 10 to 12, and the scaffold example of `skills-kit/audit/reference/custom-scripts-guide.md`.
+Project tests and build checks run first while the work is done. Only when project checks are missing or cannot run, read sections 1 to 6, 8, 10 to 12, and the scaffold example of `../audit/reference/custom-scripts-guide.md`.
 
 Fallback behavior:
 
@@ -62,7 +63,7 @@ Fallback behavior:
 - If the environment is broken, the user chooses to fix it, defer the clause, or accept manual evidence.
 - If the harness cannot run scripts at all, record UNKNOWN with the exact command and reason. Never write a pass.
 
-An approved custom check follows the guide's three rules and the short or full evidence form. Save scripts under `.galleon/scripts/scaffold/` and output under `.galleon/evidence/scaffold/`.
+An approved custom check follows the guide's three rules and the short or full evidence form. Save scripts under `.galleon/scripts/galleon-scaffold/` and output under `.galleon/evidence/galleon-scaffold/`.
 
 ## Separation
 

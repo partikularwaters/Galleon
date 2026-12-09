@@ -17,7 +17,7 @@ and prints the same report as the Python script under Python 3.14, for example
 `node skills/structure/scripts/count_tokens.mjs architecture.md`. Node.js cannot see the
 original bytes of an argument that is not valid UTF-8, so it stops with status 2 for any
 argument containing U+FFFD. With no runtime, estimate by hand from the file sizes and
-say so. PowerShell versions are planned but not yet available.
+say so.
 
 In an installed skill, use its local [script](scripts/count_tokens.py) path instead.
 Pass only explicitly selected files. Quote paths with spaces. On Windows, use your

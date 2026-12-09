@@ -7,7 +7,7 @@ description: After scaffold hands off, check the work against the accepted plan 
 
 This skill runs after galleon-scaffold hands off the completed work. It checks the work against the accepted plan and its contracts. It records the verdict and stops at the verdict gate. The user accepts the work, which ends the run, or sends it back to galleon-scaffold. Nothing proceeds past the verdict without the user. This skill never repairs, fixes, or accepts the work it checks.
 
-Companion file beside this skill: [reference/custom-scripts-guide.md](reference/custom-scripts-guide.md).
+Companion files beside this skill: [reference/custom-scripts-guide.md](reference/custom-scripts-guide.md), [file-inventories.md](file-inventories.md), and [link-checking.md](link-checking.md). Their scripts live in `scripts/`.
 
 ## Read order
 

@@ -7,7 +7,7 @@ import sys
 import tempfile
 import unittest
 
-SCRIPT = Path(__file__).resolve().parents[1] / 'skills/scaffold/scripts/check_write_set.py'
+SCRIPT = Path(__file__).resolve().parents[1] / 'skills/galleon-scaffold/scripts/check_write_set.py'
 
 
 class WriteSetGuardTests(unittest.TestCase):

@@ -10,7 +10,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-SCRIPT = Path(__file__).resolve().parents[1] / "skills/audit/scripts/check_links.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "skills/galleon-audit/scripts/check_links.py"
 
 
 class LinkCheckingTests(unittest.TestCase):

@@ -21,10 +21,10 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 HELPERS = {
-    'inventory': ROOT / 'skills/audit/scripts/file_inventory',
-    'tokens': ROOT / 'skills/structure/scripts/count_tokens',
-    'collisions': ROOT / 'skills/scaffold/scripts/check_collisions',
-    'links': ROOT / 'skills/audit/scripts/check_links',
+    'inventory': ROOT / 'skills/galleon-audit/scripts/file_inventory',
+    'tokens': ROOT / 'skills/galleon-structure/scripts/count_tokens',
+    'collisions': ROOT / 'skills/galleon-scaffold/scripts/check_collisions',
+    'links': ROOT / 'skills/galleon-audit/scripts/check_links',
 }
 NODE = shutil.which('node')
 ARGPARSE_314 = sys.version_info >= (3, 14)

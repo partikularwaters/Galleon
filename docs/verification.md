@@ -69,7 +69,7 @@ validation is claimed. Existing project procedures determine when it is useful.
 
 ## Optional local link helper
 
-The [link helper](../skills/audit/link-checking.md) passed 13 focused checks on macOS
+The [link helper](../skills/galleon-audit/link-checking.md) passed 13 focused checks on macOS
 with Python 3.9.6. They cover real and missing targets, Unicode and space paths,
 directory targets, path escape and symlinks, code examples, unsupported syntax,
 coverage counts, resource bounds, detected input changes, no-write behavior, and
@@ -85,7 +85,7 @@ process results are recorded under Native Windows repair checks; independent fre
 
 ## Optional named-file inventory helper
 
-The [inventory helper](../skills/audit/file-inventories.md) passed 12 focused checks
+The [inventory helper](../skills/galleon-audit/file-inventories.md) passed 12 focused checks
 on macOS with Python 3.9.6. They cover capture/compare round trips, equal-length and
 size changes, deletion, unlisted additions, duplicate and malformed baselines,
 canonical path rules, symlinks, work bounds, controlled external changes, Unicode
@@ -178,7 +178,7 @@ Known limits:
 
 ## Optional sibling-name collision helper
 
-The [collision helper](../skills/scaffold/collision-checking.md) passed 11 focused
+The [collision helper](../skills/galleon-scaffold/collision-checking.md) passed 11 focused
 checks on macOS with Python 3.9.6. They cover clean and absent parents, occupied
 files/directories/dangling links, case and Unicode equivalents, duplicate proposals,
 portable invalid names, unsafe ancestry, simulated inaccessible listings, work
@@ -195,7 +195,7 @@ independent fresh-agent use remains unverified.
 
 ## Optional write-set guard helper
 
-The [write-set guard helper](../skills/scaffold/write-set-guard.md) passed 12 focused
+The [write-set guard helper](../skills/galleon-scaffold/write-set-guard.md) passed 12 focused
 checks in the repository test suite. The checks cover an inside-set addition and
 modification, an outside-set addition, modification, and deletion, pre-existing dirt
 baselined rather than counted, ignored and untracked paths seen, a malformed record
@@ -235,7 +235,7 @@ The four Node.js fallback helpers now use Windows line endings for stdout
 and stderr on Windows. The write-set guard has no Node.js fallback, so no
 Windows Node.js result covers the write-set guard.
 Both link checkers reject trailing spaces or dots and reserved punctuation in local
-path components on every platform, as the [link guide](../skills/audit/link-checking.md)
+path components on every platform, as the [link guide](../skills/galleon-audit/link-checking.md)
 explains. The Node.js link checker also matches Python's Windows rejection of control
 characters. These are bounded helper policies, not a complete filesystem emulator.
 

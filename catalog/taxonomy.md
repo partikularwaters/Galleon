@@ -170,7 +170,7 @@ Branches:
 
 Basis: the sample records classified under these values. The earlier
 charter guide that first named project shapes is retired in this edition;
-`skills/structure/guide.md` chooses structure from the work and does not
+`skills/galleon-structure/guide.md` chooses structure from the work and does not
 define this value set.
 
 ## Project kinds (retrieval key)

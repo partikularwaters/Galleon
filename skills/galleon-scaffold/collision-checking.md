@@ -15,7 +15,7 @@ Core Galleon skills do not require it.
 `scripts/check_collisions.mjs` (Node.js 22+) takes the same arguments, returns the same
 exit codes, and prints the same report as the Python script under Python 3.14. Prefer
 Python, then Node.js; install nothing just to run a preview. For example,
-`node skills/scaffold/scripts/check_collisions.mjs --parent .agents/skills --json galleon-structure galleon-scaffold`.
+`node skills/galleon-scaffold/scripts/check_collisions.mjs --parent .agents/skills --json galleon-structure galleon-scaffold`.
 Case folding is reproduced from Python's, not independently specified, and each runtime
 uses its own Unicode data. Python 3.14 uses Unicode 16, while Node.js 22.23.3 uses
 Unicode 17, so a character assigned after Unicode 16 may compare differently. Node.js
@@ -29,7 +29,7 @@ and did not apply the folding policy.
 From the source repository, for example:
 
 ```sh
-python3 skills/scaffold/scripts/check_collisions.py --parent .agents/skills --json galleon-structure galleon-scaffold
+python3 skills/galleon-scaffold/scripts/check_collisions.py --parent .agents/skills --json galleon-structure galleon-scaffold
 ```
 
 Use the script's actual installed location after installation. The parent can be an

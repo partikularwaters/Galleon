@@ -13,8 +13,8 @@ import unittest
 
 from _node import ROOT, require_deep, run_node
 
-HELPERS = {'tokens': 'skills/structure/scripts/count_tokens', 'collisions': 'skills/scaffold/scripts/check_collisions',
-           'links': 'skills/audit/scripts/check_links', 'inventory': 'skills/audit/scripts/file_inventory'}
+HELPERS = {'tokens': 'skills/galleon-structure/scripts/count_tokens', 'collisions': 'skills/galleon-scaffold/scripts/check_collisions',
+           'links': 'skills/galleon-audit/scripts/check_links', 'inventory': 'skills/galleon-audit/scripts/file_inventory'}
 WORDS = ['--json', '--js', '--j', '--', '-', '', '-h', '--help', '--he', '--h', '-hh', '-hx', '-h=x', '-hjson',
          '--json=1', '--json=', '--parent', '--par', '--p', '--parent=', '--parent=x', '--pa=y', '--root', '--ro',
          '--r', '--root=z', '--baseline', '--base', '--b', '--b=q', 'capture', 'compare', 'cap', 'x', 'y', 'a b',

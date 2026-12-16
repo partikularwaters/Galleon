@@ -10,7 +10,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-SCRIPT = Path(__file__).resolve().parents[1] / 'skills/scaffold/scripts/check_collisions.py'
+SCRIPT = Path(__file__).resolve().parents[1] / 'skills/galleon-scaffold/scripts/check_collisions.py'
 
 
 class CollisionCheckingTests(unittest.TestCase):

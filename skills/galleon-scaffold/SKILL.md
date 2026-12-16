@@ -55,7 +55,7 @@ Finishing the work includes capturing verified current state at the project's ex
 
 ## Custom working checks
 
-Project tests and build checks run first while the work is done. Only when project checks are missing or cannot run, read sections 1 to 6, 8, 10 to 12, and the scaffold example of `../audit/reference/custom-scripts-guide.md`.
+Project tests and build checks run first while the work is done. Only when project checks are missing or cannot run, read sections 1 to 6, 8, 10 to 12, and the scaffold example of `../galleon-audit/reference/custom-scripts-guide.md`.
 
 Fallback behavior:
 
@@ -70,7 +70,7 @@ An approved custom check follows the guide's three rules and the short or full e
 
 ## Separation
 
-Separation levels are defined once, under Separation in [galleon-structure](../structure/SKILL.md), and the user chooses the separation level at each gate. For this scaffold skill, a fresh session is the recommended baseline. A stronger independent session is optional. Independent authorship applies to this skill's custom working checks.
+Separation levels are defined once, under Separation in [galleon-structure](../galleon-structure/SKILL.md), and the user chooses the separation level at each gate. For this scaffold skill, a fresh session is the recommended baseline. A stronger independent session is optional. Independent authorship applies to this skill's custom working checks.
 
 ## Exclusions
 

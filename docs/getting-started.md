@@ -23,16 +23,15 @@ environment you rely on; adopting files alone does not demonstrate it.
 2. Identify your coding agent's supported skill directory for that project. Common
    locations include `.agents/skills/` and `.claude/skills/`, but verify your runtime's
    current support. A directory name alone does not establish compatibility.
-3. Preview copying each complete directory from `skills/` into that destination,
-   renamed to the installed name: `skills/structure` to `galleon-structure`,
-   `skills/scaffold` to `galleon-scaffold`, `skills/audit` to `galleon-audit`,
-   and `skills/catalog` to `galleon-catalog`. The destination folder name must
-   match the frontmatter `name` in its SKILL.md. Check all four destination
-   names first, in both plain and prefixed forms, including case-insensitive
-   collisions. If any target exists, stop before copying anything. Do not
-   overwrite unrelated skills.
+3. Preview copying each complete directory from `skills/` into that destination
+   under its existing name: `skills/galleon-structure`, `skills/galleon-scaffold`,
+   `skills/galleon-audit`, and `skills/galleon-catalog`. Each folder name already
+   matches the frontmatter `name` in its SKILL.md, so no rename is needed. Check
+   all four destination names first, including case-insensitive collisions. If
+   any target exists, stop before copying anything. Do not overwrite unrelated
+   skills.
 4. After the preview is approved, copy the directories with their local resources,
-   under the installed names above.
+   under their existing names.
    Preserve source files and stop on an error; report any partial copy before retrying.
 5. Open a fresh session rooted at the project. Ask it to list the discovered Galleon
    skills and load galleon-structure's linked guide. Missing entries or resources need diagnosis,
@@ -109,30 +108,30 @@ a fresh root, creates only the approved missing record parents. In check
 mode, the guard is read-only:
 
 - **Check Markdown local links**:
-  `python3 skills/audit/scripts/check_links.py --root . <files>`
+  `python3 skills/galleon-audit/scripts/check_links.py --root . <files>`
 - **Preview sibling name collisions**:
-  `python3 skills/scaffold/scripts/check_collisions.py --parent <target-dir> <proposed-names>`
+  `python3 skills/galleon-scaffold/scripts/check_collisions.py --parent <target-dir> <proposed-names>`
 - **Capture a file SHA-256 inventory**:
-  `python3 skills/audit/scripts/file_inventory.py capture --root . --json <files>`
+  `python3 skills/galleon-audit/scripts/file_inventory.py capture --root . --json <files>`
 - **Compare a saved inventory**:
-  `python3 skills/audit/scripts/file_inventory.py compare --root . --baseline <baseline.json>`
+  `python3 skills/galleon-audit/scripts/file_inventory.py compare --root . --baseline <baseline.json>`
 - **Estimate file reading cost**:
-  `python3 skills/structure/scripts/count_tokens.py <files>`
+  `python3 skills/galleon-structure/scripts/count_tokens.py <files>`
 - **Record an approved write set before work, then check the changed paths**:
-  `python3 skills/scaffold/scripts/check_write_set.py --json record --root . --out .galleon/evidence/galleon-scaffold/write-set.json --allow <approved-path>`
+  `python3 skills/galleon-scaffold/scripts/check_write_set.py --json record --root . --out .galleon/evidence/galleon-scaffold/write-set.json --allow <approved-path>`
   and, after the work,
-  `python3 skills/scaffold/scripts/check_write_set.py --json check --root . --record .galleon/evidence/galleon-scaffold/write-set.json`.
+  `python3 skills/galleon-scaffold/scripts/check_write_set.py --json check --root . --record .galleon/evidence/galleon-scaffold/write-set.json`.
   The write-set guard is Python-only today and has no Node.js fallback. The
   guard record is self-attested, so a passing check proves consistency with
   the record only; audit cross-checks the record against the accepted plan.
-  The [write-set guard guide](../skills/scaffold/write-set-guard.md) gives the
+  The [write-set guard guide](../skills/galleon-scaffold/write-set-guard.md) gives the
   fresh-project parent wiring and the plan-to-allow mapping table.
 
 These examples use paths from the Galleon repository root; after installation,
 use the helper's actual installed location. Inventory capture prints JSON to
 standard output. Save a successful result at a new agreed location inside the
 selected root before comparing it. Do not redirect output onto a selected input
-or an existing baseline. See the [inventory guide](../skills/audit/file-inventories.md)
+or an existing baseline. See the [inventory guide](../skills/galleon-audit/file-inventories.md)
 for selection rules and evidence limits.
 
 If Python 3 is unavailable, each of the four older helpers has a Node.js

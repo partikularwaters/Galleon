@@ -106,7 +106,7 @@ class RepositoryConsistency(unittest.TestCase):
         failures = []
         for start in range(0, len(files), 200):
             batch = files[start:start + 200]
-            run = subprocess.run([sys.executable, '-B', str(ROOT / 'skills/audit/scripts/check_links.py'),
+            run = subprocess.run([sys.executable, '-B', str(ROOT / 'skills/galleon-audit/scripts/check_links.py'),
                                   '--root', str(ROOT), *batch], capture_output=True, timeout=120)
             if run.returncode:
                 failures.append(run.stdout.decode('utf-8', 'replace'))
@@ -175,11 +175,11 @@ class RepositoryConsistency(unittest.TestCase):
         self.assertEqual(int(suite_total.group(1)), count_all())
 
     def test_catalog_snapshot_hashes_match_bundle(self):
-        snapshot = (ROOT / 'skills/catalog/reference/snapshot.md').read_text(encoding='utf-8')
+        snapshot = (ROOT / 'skills/galleon-catalog/reference/snapshot.md').read_text(encoding='utf-8')
         rows = re.findall(r'^\| ((?:reference|entries)/[^ |]+) \| ([0-9a-f]{64}) \|$', snapshot, re.M)
         self.assertEqual(len(rows), 9, 'snapshot must list method plus 8 entries')
         for name, expected in rows:
-            data = (ROOT / 'skills/catalog' / name).read_bytes()
+            data = (ROOT / 'skills/galleon-catalog' / name).read_bytes()
             self.assertEqual(hashlib.sha256(data).hexdigest(), expected, name)
 
     def test_catalog_entry_sample_paths_exist(self):
@@ -199,8 +199,8 @@ class RepositoryConsistency(unittest.TestCase):
             self.assertTrue((ROOT / name).is_file(), name)
 
     def test_bundled_entries_match_source_entries(self):
-        for bundled in sorted((ROOT / 'skills/catalog/entries').rglob('*.md')):
-            source = ROOT / 'catalog/entries' / bundled.relative_to(ROOT / 'skills/catalog/entries')
+        for bundled in sorted((ROOT / 'skills/galleon-catalog/entries').rglob('*.md')):
+            source = ROOT / 'catalog/entries' / bundled.relative_to(ROOT / 'skills/galleon-catalog/entries')
             self.assertTrue(source.is_file(), str(source))
             self.assertEqual(bundled.read_bytes(), source.read_bytes(), str(bundled))
 

@@ -21,4 +21,4 @@ for adding a sample, and `prior-work.md` for sources already checked.
 
 Samples live under `samples/` and are evidence behind entries. Read a
 sample only when an entry claim needs checking. The bundled copy for
-installed skills lives at `skills/catalog/` with its snapshot record.
+installed skills lives at `skills/galleon-catalog/` with its snapshot record.

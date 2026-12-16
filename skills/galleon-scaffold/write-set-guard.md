@@ -113,7 +113,7 @@ inventory includes the approved parents empty:
 mkdir .galleon
 mkdir .galleon/evidence
 mkdir .galleon/evidence/galleon-scaffold
-python3 skills/scaffold/scripts/check_write_set.py --json record \
+python3 skills/galleon-scaffold/scripts/check_write_set.py --json record \
   --root . --out .galleon/evidence/galleon-scaffold/write-set.json \
   --allow .galleon --allow .galleon/evidence \
   --allow .galleon/evidence/galleon-scaffold/ \
@@ -136,10 +136,10 @@ exist before the inventory runs.
 From the source repository, for example:
 
 ```sh
-python3 skills/scaffold/scripts/check_write_set.py --json record \
+python3 skills/galleon-scaffold/scripts/check_write_set.py --json record \
   --root . --out .galleon/evidence/galleon-scaffold/write-set.json \
   --allow docs/state.md --allow .galleon/evidence/galleon-scaffold/
-python3 skills/scaffold/scripts/check_write_set.py --json check \
+python3 skills/galleon-scaffold/scripts/check_write_set.py --json check \
   --root . --record .galleon/evidence/galleon-scaffold/write-set.json
 ```
 

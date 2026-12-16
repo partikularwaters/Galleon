@@ -6,7 +6,7 @@ import unittest
 
 from _node import require_deep, run_node
 
-SCRIPT = 'skills/scaffold/scripts/check_collisions.mjs'
+SCRIPT = 'skills/galleon-scaffold/scripts/check_collisions.mjs'
 SEED = int(os.environ.get('GALLEON_PARITY_SEED', '1789'))
 
 

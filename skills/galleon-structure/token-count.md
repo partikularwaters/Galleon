@@ -9,12 +9,12 @@ to obtain a count.
 From the repository root, for example:
 
 ```sh
-python3 -B skills/structure/scripts/count_tokens.py architecture.md
+python3 -B skills/galleon-structure/scripts/count_tokens.py architecture.md
 ```
 
 If Python is absent, `scripts/count_tokens.mjs` (Node.js 22+) takes the same arguments
 and prints the same report as the Python script under Python 3.14, for example
-`node skills/structure/scripts/count_tokens.mjs architecture.md`. Node.js cannot see the
+`node skills/galleon-structure/scripts/count_tokens.mjs architecture.md`. Node.js cannot see the
 original bytes of an argument that is not valid UTF-8, so it stops with status 2 for any
 argument containing U+FFFD. With no runtime, record the reading cost as UNKNOWN with the exact
 command and the reason. Do not estimate by hand; the structure skill
@@ -84,7 +84,7 @@ discover files. For example, from a Galleon checkout with a synthetic project at
 ../timer, its declared set could be measured with:
 
 ```sh
-python3 -B skills/structure/scripts/count_tokens.py --json ../timer/AGENTS.md ../timer/memory/CONTEXT.md ../timer/memory/state.md ../timer/tasks/quiet-mode.md
+python3 -B skills/galleon-structure/scripts/count_tokens.py --json ../timer/AGENTS.md ../timer/memory/CONTEXT.md ../timer/memory/state.md ../timer/tasks/quiet-mode.md
 ```
 
 This example assumes those files exist; adapt the paths to the real project and

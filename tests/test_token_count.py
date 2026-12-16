@@ -7,7 +7,7 @@ import sys
 import tempfile
 import unittest
 
-SCRIPT = Path(__file__).resolve().parents[1] / "skills/structure/scripts/count_tokens.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "skills/galleon-structure/scripts/count_tokens.py"
 
 
 class TokenCountChecks(unittest.TestCase):

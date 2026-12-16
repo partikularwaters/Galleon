@@ -42,7 +42,7 @@ Keep settled owner choices apart from proposals. For a missing boundary, recomme
 
 ## Custom read scripts
 
-Script practice is owned by galleon-audit. Cross-skill reference: `../audit/reference/custom-scripts-guide.md`.
+Script practice is owned by galleon-audit. Cross-skill reference: `../galleon-audit/reference/custom-scripts-guide.md`.
 
 Before writing or running a custom read script, read guide sections 1 to 7, 10 to 12, and the structure example.
 

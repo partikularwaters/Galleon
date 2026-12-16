@@ -20,14 +20,14 @@ behind entries, read only when an entry claim needs checking.
 | Purpose and mental model | [README.md](README.md) |
 | Installation and first use | [Getting started](docs/getting-started.md) |
 | Browse optional forms and guidance | [Resources](docs/resources.md) |
-| Structure skill: orient, name gaps, propose | `skills/structure/SKILL.md` |
-| Scaffold skill: write the approved write set | `skills/scaffold/SKILL.md` |
-| Audit skill: check structure against contracts | `skills/audit/SKILL.md` |
-| Catalog skill: observed practice for a named gap | `skills/catalog/SKILL.md` |
-| Structure guidance and examples | [Structure guide](skills/structure/guide.md) |
-| Catalog entries, samples, and method | [Catalog index](catalog/INDEX.md) and [snapshot](skills/catalog/reference/snapshot.md) |
-| Scaffold references | [agency](skills/scaffold/reference/agency.md), [handoff](skills/scaffold/reference/handoff.md), [import](skills/scaffold/reference/import.md) |
-| Audit guide and helpers | [Custom-scripts guide](skills/audit/reference/custom-scripts-guide.md); helper guides ship with the structure, scaffold, and audit skills |
+| Structure skill: orient, name gaps, propose | `skills/galleon-structure/SKILL.md` |
+| Scaffold skill: write the approved write set | `skills/galleon-scaffold/SKILL.md` |
+| Audit skill: check structure against contracts | `skills/galleon-audit/SKILL.md` |
+| Catalog skill: observed practice for a named gap | `skills/galleon-catalog/SKILL.md` |
+| Structure guidance and examples | [Structure guide](skills/galleon-structure/guide.md) |
+| Catalog entries, samples, and method | [Catalog index](catalog/INDEX.md) and [snapshot](skills/galleon-catalog/reference/snapshot.md) |
+| Scaffold references | [agency](skills/galleon-scaffold/reference/agency.md), [handoff](skills/galleon-scaffold/reference/handoff.md), [import](skills/galleon-scaffold/reference/import.md) |
+| Audit guide and helpers | [Custom-scripts guide](skills/galleon-audit/reference/custom-scripts-guide.md); helper guides ship with the structure, scaffold, and audit skills |
 | Evidence and limits | [Verification](docs/verification.md) |
 | Contributing | [CONTRIBUTING.md](CONTRIBUTING.md) |
 

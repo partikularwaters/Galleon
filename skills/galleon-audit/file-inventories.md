@@ -16,7 +16,7 @@ work, or save project memory. Core skills remain usable without it.
 same exit codes, and prints the same output as the Python script under Python 3.14.
 Prefer Python, then Node.js; install nothing just to run a check. Run it with the
 arguments shown below, for example
-`node skills/audit/scripts/file_inventory.mjs capture --root . --json README.md`.
+`node skills/galleon-audit/scripts/file_inventory.mjs capture --root . --json README.md`.
 A baseline captured by one runtime compares under the other. Node.js cannot see the
 original bytes of an argument that is not valid UTF-8, so it stops with status 2 for any
 argument containing U+FFFD. If neither runtime exists, compare the few named files with
@@ -41,7 +41,7 @@ its authoritative owner. A project-specific adaptation may be the better choice.
 From the source repository, for example:
 
 ```sh
-python3 skills/audit/scripts/file_inventory.py capture --root . --json README.md CONTEXT.md
+python3 skills/galleon-audit/scripts/file_inventory.py capture --root . --json README.md CONTEXT.md
 ```
 
 Use the script's actual installed location after installation. File names must be
@@ -84,7 +84,7 @@ file before the helper runs. Failed capture prints no partial baseline.
 After saving a successful baseline as `work/files-baseline.json`, for example:
 
 ```sh
-python3 skills/audit/scripts/file_inventory.py compare --root . --baseline work/files-baseline.json --json
+python3 skills/galleon-audit/scripts/file_inventory.py compare --root . --baseline work/files-baseline.json --json
 ```
 
 Comparison validates the whole baseline before inspecting its named files. The

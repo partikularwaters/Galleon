@@ -12,14 +12,14 @@ approval steps.
 
 | Need | Skill and companion resource |
 | --- | --- |
-| Propose structure, or name an unsettled gap | [galleon-structure](../skills/structure/SKILL.md), [shape guide](../skills/structure/guide.md), and [examples](../skills/structure/examples/compact.md) |
-| Build the approved plan | [galleon-scaffold](../skills/scaffold/SKILL.md) and its conditional references: [agency](../skills/scaffold/reference/agency.md), [handoff](../skills/scaffold/reference/handoff.md), [import](../skills/scaffold/reference/import.md) |
-| Check work against the plan | [galleon-audit](../skills/audit/SKILL.md) and the [custom-scripts guide](../skills/audit/reference/custom-scripts-guide.md) |
-| Look up a studied path for a named gap | [galleon-catalog](../skills/catalog/SKILL.md), bundled [entries](../skills/catalog/entries/decisions/per-kind-registers.md), [method](../skills/catalog/reference/method.md), and [snapshot](../skills/catalog/reference/snapshot.md) |
-| Estimate reading cost | [token estimator guide](../skills/structure/token-count.md) |
-| Preview sibling name collisions | [collision helper guide](../skills/scaffold/collision-checking.md) |
-| Capture or compare file bytes | [inventory helper guide](../skills/audit/file-inventories.md) |
-| Check local Markdown links | [link helper guide](../skills/audit/link-checking.md) |
+| Propose structure, or name an unsettled gap | [galleon-structure](../skills/galleon-structure/SKILL.md), [shape guide](../skills/galleon-structure/guide.md), and [examples](../skills/galleon-structure/examples/compact.md) |
+| Build the approved plan | [galleon-scaffold](../skills/galleon-scaffold/SKILL.md) and its conditional references: [agency](../skills/galleon-scaffold/reference/agency.md), [handoff](../skills/galleon-scaffold/reference/handoff.md), [import](../skills/galleon-scaffold/reference/import.md) |
+| Check work against the plan | [galleon-audit](../skills/galleon-audit/SKILL.md) and the [custom-scripts guide](../skills/galleon-audit/reference/custom-scripts-guide.md) |
+| Look up a studied path for a named gap | [galleon-catalog](../skills/galleon-catalog/SKILL.md), bundled [entries](../skills/galleon-catalog/entries/decisions/per-kind-registers.md), [method](../skills/galleon-catalog/reference/method.md), and [snapshot](../skills/galleon-catalog/reference/snapshot.md) |
+| Estimate reading cost | [token estimator guide](../skills/galleon-structure/token-count.md) |
+| Preview sibling name collisions | [collision helper guide](../skills/galleon-scaffold/collision-checking.md) |
+| Capture or compare file bytes | [inventory helper guide](../skills/galleon-audit/file-inventories.md) |
+| Check local Markdown links | [link helper guide](../skills/galleon-audit/link-checking.md) |
 
 Companion files ship beside each skill and load only when their condition
 applies. This page is for repository browsing; installed skills do not
@@ -39,7 +39,7 @@ different inputs, rules, or maintenance justify it. The structure guide
 shows concrete layouts through its examples without requiring their
 application.
 
-Scaffold's [agency reference](../skills/scaffold/reference/agency.md) is
+Scaffold's [agency reference](../skills/galleon-scaffold/reference/agency.md) is
 conditional on real repeated responsibilities and a selected setup. It
 proposes levels, not a fixed tree: project evidence picks names, homes,
 and forms, and nothing is created before approval. It is not a day-one

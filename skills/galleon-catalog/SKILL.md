@@ -62,11 +62,11 @@ The catalog invents no entry, sample, mark, or path. A missing entry is stated a
 
 ## Scripts boundary
 
-This skill reads section 11 of `../audit/reference/custom-scripts-guide.md` and no other section of it. It writes no scripts and prescribes none. Verdict scripts and working scripts stay with their owning skills under that guide.
+This skill reads section 11 of `../galleon-audit/reference/custom-scripts-guide.md` and no other section of it. It writes no scripts and prescribes none. Verdict scripts and working scripts stay with their owning skills under that guide.
 
 ## Separation
 
-Separation levels are defined once, under Separation in [galleon-structure](../structure/SKILL.md), and the user chooses the separation level at each gate. For this catalog skill, the catalog is a read-only reference lookup, so no fresh session and no independent authorship tier apply to the catalog.
+Separation levels are defined once, under Separation in [galleon-structure](../galleon-structure/SKILL.md), and the user chooses the separation level at each gate. For this catalog skill, the catalog is a read-only reference lookup, so no fresh session and no independent authorship tier apply to the catalog.
 
 ## Exclusions
 

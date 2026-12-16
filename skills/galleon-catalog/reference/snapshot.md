@@ -5,7 +5,7 @@
 - Copy date: 2026-12-16
 - Hash verification date: 2026-12-16
 - Hash algorithm: SHA-256
-- Live home: https://github.com/partikularwaters/Galleon (path: skills/catalog/)
+- Live home: https://github.com/partikularwaters/Galleon (path: skills/galleon-catalog/)
 - Live ref: latest release tag (branch head only when declared; no release tag for this edition yet)
 - Bundled files: method (reference/method.md) plus the 8 entries below
 - Samples are not bundled in the skill. Entries name sample paths under catalog/samples/; the sample studies live in this repository at that path, not inside the skill bundle.

@@ -32,21 +32,21 @@ A written calendar tells a contributor from the date alone whether a feature can
 
 | Step | Sample | What it shows | Mark | Standing |
 | --- | --- | --- | --- | --- |
-| 1 | [curl `RELEASE-PROCEDURE.md`](https://github.com/curl/curl/blob/71eead33701f0b9dc7679dd5fa7802959b26fe3a/docs/RELEASE-PROCEDURE.md) and [`VERSIONS.md`](https://github.com/curl/curl/blob/71eead33701f0b9dc7679dd5fa7802959b26fe3a/docs/VERSIONS.md); sample `curl-curl.md` | An eight-week calendar with three periods, plus a version history | B (OpenSSF passing; currency check passes) | **Authority** |
-| 1 | [Django `release-process.txt`](https://github.com/django/django/blob/10b25774fabaed05fd400968ba6a01b15318bdea/docs/internals/release-process.txt); sample `django-django.md` | Public phases: development, alpha, beta, release candidate | no mark; illustration | Illustration |
-| 2 | [curl `RELEASE-PROCEDURE.md`](https://github.com/curl/curl/blob/71eead33701f0b9dc7679dd5fa7802959b26fe3a/docs/RELEASE-PROCEDURE.md); sample `curl-curl.md` | A step checklist across the repository, website, GitHub, and announcements | B (OpenSSF passing) | **Authority** |
-| 2 | [Django `howto-release-django.txt`](https://github.com/django/django/blob/10b25774fabaed05fd400968ba6a01b15318bdea/docs/internals/howto-release-django.txt); sample `django-django.md` | A releaser's checklist split from the public process | no mark; illustration | Illustration |
-| 3 | curl `RELEASE-NOTES`; sample `curl-curl.md` | Continuous notes for unreleased changes | B (OpenSSF passing covers release notes) | **Authority** |
-| 4 | nuqs `.agents/docs/git-workflow.md` and changelog code; no sample file in this packet | Conventional Commits drive semantic-release; CI enforces the version rule | pending | Illustration |
-| 4, 5 | mise `CHANGELOG.md` and `docs/contributing.md`; no sample file in this packet | Changelog from pull request titles; release PRs on push and daily | pending | Illustration |
-| 6 | fossbilling `.github/release-notes-guidelines.md`; sample `fossbilling-fossbilling.md` | A section taxonomy led by Breaking Changes, written for operator impact | no mark; illustration | Illustration |
-| 6, 8 | chaos-mesh `CHANGELOG.md` and `must_update_changelog.yml`; sample `chaos-mesh-chaos-mesh.md` | Keep a Changelog enforced by CI | no mark; illustration | Illustration |
-| 7 | retry-go `VERSION`, `Makefile`, `AGENTS.md`; sample `avast-retry-go.md` | Deliberate batched releases; dual tag targets; no changelog file | no mark; illustration | Illustration |
-| 7 | longhorn release records; sample `longhorn-longhorn.md` | Release Captain and QA Captain duties with a feedback window | O | **Authority** |
-| gap | rpm; no sample file in this packet | No release guide, checklist, branch documentation, or changelog | counter-example | **Counter-example** |
-| gap | roaring; sample `roaringbitmap-roaring.md` | No release procedures, versioning criteria, or changelog; tags only | counter-example | **Counter-example** |
-| gap | libkrun; sample `libkrun-libkrun.md` | Branching strategy described, but release creation unscripted and no cadence | counter-example | **Counter-example** |
-| gap | praxis; sample `praxis-app-praxis.md` | Docker deploy notes only; no changelog or release calendar | counter-example | **Counter-example** |
+| 1 | [curl `RELEASE-PROCEDURE.md`](https://github.com/curl/curl/blob/71eead33701f0b9dc7679dd5fa7802959b26fe3a/docs/RELEASE-PROCEDURE.md) and [`VERSIONS.md`](https://github.com/curl/curl/blob/71eead33701f0b9dc7679dd5fa7802959b26fe3a/docs/VERSIONS.md); sample `catalog/samples/curl-curl.md` | An eight-week calendar with three periods, plus a version history | B (OpenSSF passing; currency check passes) | **Authority** |
+| 1 | [Django `release-process.txt`](https://github.com/django/django/blob/10b25774fabaed05fd400968ba6a01b15318bdea/docs/internals/release-process.txt); sample `catalog/samples/django-django.md` | Public phases: development, alpha, beta, release candidate | no mark; illustration | Illustration |
+| 2 | [curl `RELEASE-PROCEDURE.md`](https://github.com/curl/curl/blob/71eead33701f0b9dc7679dd5fa7802959b26fe3a/docs/RELEASE-PROCEDURE.md); sample `catalog/samples/curl-curl.md` | A step checklist across the repository, website, GitHub, and announcements | B (OpenSSF passing) | **Authority** |
+| 2 | [Django `howto-release-django.txt`](https://github.com/django/django/blob/10b25774fabaed05fd400968ba6a01b15318bdea/docs/internals/howto-release-django.txt); sample `catalog/samples/django-django.md` | A releaser's checklist split from the public process | no mark; illustration | Illustration |
+| 3 | curl `RELEASE-NOTES`; sample `catalog/samples/curl-curl.md` | Continuous notes for unreleased changes | B (OpenSSF passing covers release notes) | **Authority** |
+| 4 | nuqs `.agents/docs/git-workflow.md` and changelog code (`catalog/samples/47ng-nuqs.md`) | Conventional Commits drive semantic-release; CI enforces the version rule | pending | Illustration |
+| 4, 5 | mise `CHANGELOG.md` and `docs/contributing.md` (`catalog/samples/jdx-mise.md`) | Changelog from pull request titles; release PRs on push and daily | pending | Illustration |
+| 6 | fossbilling `.github/release-notes-guidelines.md`; sample `catalog/samples/fossbilling-fossbilling.md` | A section taxonomy led by Breaking Changes, written for operator impact | no mark; illustration | Illustration |
+| 6, 8 | chaos-mesh `CHANGELOG.md` and `must_update_changelog.yml`; sample `catalog/samples/chaos-mesh-chaos-mesh.md` | Keep a Changelog enforced by CI | no mark; illustration | Illustration |
+| 7 | retry-go `VERSION`, `Makefile`, `AGENTS.md`; sample `catalog/samples/avast-retry-go.md` | Deliberate batched releases; dual tag targets; no changelog file | no mark; illustration | Illustration |
+| 7 | longhorn release records; sample `catalog/samples/longhorn-longhorn.md` | Release Captain and QA Captain duties with a feedback window | O | **Authority** |
+| gap | rpm (`catalog/samples/rpm-software-management-rpm.md`) | No release guide, checklist, branch documentation, or changelog | counter-example | **Counter-example** |
+| gap | roaring; sample `catalog/samples/roaringbitmap-roaring.md` | No release procedures, versioning criteria, or changelog; tags only | counter-example | **Counter-example** |
+| gap | libkrun; sample `catalog/samples/libkrun-libkrun.md` | Branching strategy described, but release creation unscripted and no cadence | counter-example | **Counter-example** |
+| gap | praxis; sample `catalog/samples/praxis-app-praxis.md` | Docker deploy notes only; no changelog or release calendar | counter-example | **Counter-example** |
 
 ## Limits
 
@@ -54,7 +54,7 @@ A written calendar tells a contributor from the date alone whether a feature can
 - Version names can lag the rule. The release-notes header and `curlver.h` say 8.23.1 while the tag and `VERSIONS.md` say 8.24.0. The rule applies at release time.
 - Some release machinery lives outside the repository: azure-dev's pipelines and tracking issues sit elsewhere.
 - grok-build shows only installer scripts and an external changelog link.
-- nuqs and mise marks stay pending; their sample files are absent, so currency and followability are unchecked. rpm also has none. Only curl records badge coverage.
+- nuqs, mise, and rpm marks for this layer stay pending. Sample files exist for all three, but currency and followability for release practice have not been read from those samples yet. Only curl records badge coverage.
 
 ## Cost
 

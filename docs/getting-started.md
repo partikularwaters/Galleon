@@ -3,7 +3,7 @@
 The core is four self-contained Markdown skills. They teach a project how to
 discover, structure, and explain itself to coding agents.
 
-Galleon guides [three phases of project maturity](../README.md#how-a-project-matures):
+Galleon guides three phases of project maturity:
 discovery and scaffolding, project-owned self-explanation, and durable operation
 with the skills stepping back. Before the project owns adequate procedures, the
 relevant skills supply guidance it still needs. Particular templates remain
@@ -23,10 +23,16 @@ environment you rely on; adopting files alone does not demonstrate it.
 2. Identify your coding agent's supported skill directory for that project. Common
    locations include `.agents/skills/` and `.claude/skills/`, but verify your runtime's
    current support. A directory name alone does not establish compatibility.
-3. Preview copying each complete directory from `skills/` into that destination.
-   Check all four destination names first, including case-insensitive collisions.
-   If any target exists, stop before copying anything. Do not overwrite unrelated skills.
-4. After the preview is approved, copy the directories with their local resources.
+3. Preview copying each complete directory from `skills/` into that destination,
+   renamed to the installed name: `skills/structure` to `galleon-structure`,
+   `skills/scaffold` to `galleon-scaffold`, `skills/audit` to `galleon-audit`,
+   and `skills/catalog` to `galleon-catalog`. The destination folder name must
+   match the frontmatter `name` in its SKILL.md. Check all four destination
+   names first, in both plain and prefixed forms, including case-insensitive
+   collisions. If any target exists, stop before copying anything. Do not
+   overwrite unrelated skills.
+4. After the preview is approved, copy the directories with their local resources,
+   under the installed names above.
    Preserve source files and stop on an error; report any partial copy before retrying.
 5. Open a fresh session rooted at the project. Ask it to list the discovered Galleon
    skills and load galleon-structure's linked guide. Missing entries or resources need diagnosis,
@@ -95,8 +101,12 @@ When a single state file mixes unrelated readers, consider splitting records:
 
 ## Optional verification helpers
 
-When Python 3 is available, projects can run Galleon's deterministic read-only
-helpers directly without installing external packages:
+When Python 3 is available, projects can run Galleon's five deterministic
+helpers directly without installing external packages. Four helpers are
+read-only. The fifth helper, the write-set guard, has two modes. In record
+mode, the guard writes the guard record at the approved record path and, on
+a fresh root, creates only the approved missing record parents. In check
+mode, the guard is read-only:
 
 - **Check Markdown local links**:
   `python3 skills/audit/scripts/check_links.py --root . <files>`
@@ -108,6 +118,15 @@ helpers directly without installing external packages:
   `python3 skills/audit/scripts/file_inventory.py compare --root . --baseline <baseline.json>`
 - **Estimate file reading cost**:
   `python3 skills/structure/scripts/count_tokens.py <files>`
+- **Record an approved write set before work, then check the changed paths**:
+  `python3 skills/scaffold/scripts/check_write_set.py --json record --root . --out .galleon/evidence/galleon-scaffold/write-set.json --allow <approved-path>`
+  and, after the work,
+  `python3 skills/scaffold/scripts/check_write_set.py --json check --root . --record .galleon/evidence/galleon-scaffold/write-set.json`.
+  The write-set guard is Python-only today and has no Node.js fallback. The
+  guard record is self-attested, so a passing check proves consistency with
+  the record only; audit cross-checks the record against the accepted plan.
+  The [write-set guard guide](../skills/scaffold/write-set-guard.md) gives the
+  fresh-project parent wiring and the plan-to-allow mapping table.
 
 These examples use paths from the Galleon repository root; after installation,
 use the helper's actual installed location. Inventory capture prints JSON to
@@ -116,11 +135,20 @@ selected root before comparing it. Do not redirect output onto a selected input
 or an existing baseline. See the [inventory guide](../skills/audit/file-inventories.md)
 for selection rules and evidence limits.
 
-If Python 3 is unavailable, each helper has a Node.js (`.mjs`) equivalent beside the
-Python script, with the same arguments, exit codes, and output; it needs Node.js 22 or
-later. Use Python first, then Node.js. When neither is installed, agents perform
-equivalent checks using their own file tools or standard shell commands (`ls`, `grep`,
-`shasum`) and report that the check was manual. PowerShell versions are planned but not yet available.
+If Python 3 is unavailable, each of the four older helpers has a Node.js
+(`.mjs`) fallback beside the Python script, and the fallback needs Node.js 22
+or later. The write-set guard has no Node.js fallback: without Python, the
+guard result is UNKNOWN with the exact command and reason, and no pass is
+written. The fallback is not a complete equivalent. Parity tests compare the
+fallback with Python 3.14 on tested inputs: the same arguments, exit status,
+and standard output, with error text compared by its leading label and with
+named exceptions. The named exceptions are recorded in
+[Verification and limits](verification.md#optional-nodejs-fallbacks).
+Use Python first, then Node.js for the four older helpers. When neither is
+installed, agents perform equivalent checks for the four older helpers using
+their own file tools or standard shell commands (`ls`, `grep`, `shasum`) and
+report that the check was manual. PowerShell versions are planned but not yet
+available.
 
 ## Removal
 

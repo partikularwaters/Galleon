@@ -5,7 +5,7 @@ description: Read a project's router and records, then propose where each fact l
 
 # Structure
 
-This skill runs once. It reads the project and presents the shape proposal below. It stops for the user's approval, then hands off to galleon-scaffold. Nothing proceeds past a decision without the user. It creates no project artifacts before approval.
+This skill runs once. It reads the project and presents the shape proposal below. It stops for the user's approval. Approval authorizes invoking galleon-scaffold in a fresh session; approval does not authorize scaffold work, and scaffold must still propose its plan and stop for plan approval. Nothing proceeds past a decision without the user. Before approval this skill writes only the proposal record, an approved custom read script, and its evidence, each at a declared home. It creates no shape artifacts before approval.
 
 Companion files beside this skill: [guide.md](guide.md) and [examples/](examples/). The [token estimator](token-count.md) estimates reading cost.
 
@@ -23,14 +23,14 @@ Principles bind the proposal. The project's own conventions fill its names, home
 
 ## The proposal
 
-When structure is part of scope, consult [shape guidance](guide.md). Recommend the smallest justified shape and name meaningful alternatives. Name unsettled gaps against the catalog's eight layers. When the user names such a gap, ask galleon-catalog for fitting options. Where an existing contract covers the gap, name that contract instead. Working records and templates belong to the project; the guide does not authorize creating them.
+When structure is part of scope, consult [shape guidance](guide.md). Recommend the smallest justified shape and name meaningful alternatives. Name unsettled gaps against the catalog's eight layers. When the user names such a gap, ask galleon-catalog for fitting options. The structure skill names the gap for the catalog, names each value it already collected for the six dimensions the catalog skill defines, and marks each remaining dimension uncollected. The structure skill does not invent a dimension value to complete the set, because the catalog names fit that depends on an uncollected dimension as UNKNOWN instead of assuming that dimension. Where an existing contract covers the gap, name that contract instead. Working records and templates belong to the project; the guide does not authorize creating them.
 
 The proposal identifies every one of these elements:
 
 - **Purpose.** What the shape is for.
 - **Scope and non-goals.** What is included, and what is deliberately left out.
 - **Dependencies and their accepted identities.** Each input the shape relies on, as the authority records it. State whether each input is present or absent.
-- **Exact write set.** The shape proposal itself, presented for human acceptance. Persist the proposal to the declared record home when the project has one. Otherwise present it as a chat draft and record the reviewed text's digest at acceptance.
+- **Exact write set.** The shape proposal itself, presented for human acceptance. Persist the proposal to the declared record home when the project has one. Otherwise present the proposal as a chat draft. Acceptance of a chat draft covers the exact reviewed text of that draft, so a later change to the reviewed text needs fresh acceptance before the changed text carries the acceptance.
 - **Named baseline.** The project commit and working tree state recorded at read time.
 - **Checks and expected results.** Read-only observations: the commit, the working tree state, file counts by type, candidate entry files with paths, search terms used, and read limits. Each check cites a path or an exact command. A check that cannot run is marked UNKNOWN, with the exact command and the reason. No estimates.
 - **Stop rules.** Stop when an input, authority, a named owner, or a home is missing. Stop when the user does not approve a proposed custom script; record GAP. Stop when a required count cannot run; record UNKNOWN. Drafting is not execution eligibility.

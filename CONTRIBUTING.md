@@ -16,6 +16,8 @@ for the relevant records.
 - [Priority: independent verification](#priority-independent-verification)
 - [Bug reports and evidence](#bug-reports-and-evidence)
 - [Documentation, templates, and skill changes](#documentation-templates-and-skill-changes)
+- [Run the tests](#run-the-tests)
+- [Catalog samples](#catalog-samples)
 - [Pull requests](#pull-requests)
 - [Commit messages and AI assistance](#commit-messages-and-ai-assistance)
 
@@ -76,6 +78,30 @@ exercise the relevant behavior in a disposable project and disclose what remains
 unverified. Discuss changes to a skill's role, naming, or preservation guarantees
 before broad implementation. Any executable installer or recovery tooling added
 later needs focused normal, failure, and recovery checks.
+
+## Run the tests
+
+Run the product test suite from the repository root:
+
+```sh
+python3 -B -m unittest discover -s tests -v
+```
+
+Report the command, the environment, and any failures or skips with your
+change. A passing local run covers the exercised tests in that environment;
+the passing local run does not by itself establish skill discovery,
+fresh-agent use, or support on another platform.
+
+## Catalog samples
+
+Catalog samples are evidence behind catalog entries, not endorsements of the
+sampled projects. To propose adding a sample, start with the
+[catalog intake record](catalog/intake.md) and the
+[catalog method](catalog/method.md). The intake record shows how sourced
+candidates were checked, and the method governs inclusion and study depth.
+Before a candidate becomes a sample, the candidate is re-read at a pinned
+commit and every claim used is observed again. Never take a candidate claim
+on trust, and never fill a missing field by inference.
 
 ## Pull requests
 

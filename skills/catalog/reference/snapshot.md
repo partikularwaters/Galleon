@@ -1,25 +1,26 @@
 # Catalog bundle snapshot
 
-- Source URL: https://github.com/partikularwaters/galleon-harness.git (path: dev/catalog-parallel-run/catalog/entries/)
-- Source commit SHA: a7edb8e55f9865b8d48b70a88325dee704b2727a
-- Copy date: 2026-12-10
+- Source: the catalog entries in this repository (path: catalog/entries/), published with the sample studies they cite (path: catalog/samples/)
+- Catalog revision: ccaa34d05ef3daa8646de9d95c54339033d0f57b (the upstream catalog revision these entries were taken from; the per-entry hashes below, not the revision, are the authority for the bundled copies)
+- Copy date: 2026-12-16
+- Hash verification date: 2026-12-16
 - Hash algorithm: SHA-256
 - Live home: https://github.com/partikularwaters/Galleon (path: skills/catalog/)
-- Live ref: latest release tag (branch head only when declared)
+- Live ref: latest release tag (branch head only when declared; no release tag for this edition yet)
 - Bundled files: method (reference/method.md) plus the 8 entries below
-- Samples are not bundled. Entries name samples without paths; sample files live at the catalog home.
-- Bundled entries differ from the source entries only by sample-path prefix removal (names only).
+- Samples are not bundled in the skill. Entries name sample paths under catalog/samples/; the sample studies live in this repository at that path, not inside the skill bundle.
+- Bundled entries are byte-identical copies of the source entries in catalog/entries/ in this repository.
 
 | File | SHA-256 |
 | --- | --- |
 | reference/method.md | 005e559534517255a8882ab228aeb541a1f8ccc1a429871e65aa1df28de12376 |
-| entries/agent-instructions/canonical-agent-guide.md | 4bc9e8561acce38644b424484d2dc5e055905b2197d84df2b4f09b53ba46b242 |
-| entries/continuation/current-state.md | 4f10b1e0c9b93b3ea42fcd4a376640c6cb10ddb2abf8c90d287453c9f311b7f4 |
-| entries/contribution/ai-contribution-policy.md | 255dedad0699b8e3306b84f2a8a926106f97e3eaab964e7a6726a1e6e5c29a73 |
-| entries/decisions/per-kind-registers.md | 7a4e0b89aaaccc2a5cc514e30611c95f77b302804a3bd195bb32403f2cd422eb |
-| entries/governance-and-roles/who-decides.md | 1693c2fa515ad38a8acc699d7f5f8ef85f01e0420341c4f46a5319726c9f5f92 |
-| entries/orientation/reading-order-per-audience.md | be21bde51083a694ea0a88efca92082fb0a9d607258474f13b6d593c41f12971 |
-| entries/release-and-change/release-calendar-and-title-changelog.md | f2c9d5a0f6e83593c274cbf03f6120c77e9eb7368ebcb0f0c75df29178798cec |
-| entries/security-reporting/one-screen-policy.md | 62ca47961a44e3d8ef46906360929866ec2ce0cd487d7fba53e5cee9269d3d61 |
+| entries/agent-instructions/canonical-agent-guide.md | ee27e122ffa6c3b13c108682147fab2dab4284f197538438c3530512576415ef |
+| entries/continuation/current-state.md | 5b8d81bcabf45cff5249e9a34843f3c6dcc406708ed4b89294e0ddfa911f2185 |
+| entries/contribution/ai-contribution-policy.md | a5ce7b84778ebfa99464ded2c53a6f2256a761b8ebb66a91e71564f955257081 |
+| entries/decisions/per-kind-registers.md | d8b59a0da247acc85f21d64916bd5049d17021f3f2f2035566e7aca323952d0a |
+| entries/governance-and-roles/who-decides.md | aa1f9a6d2c4fc5a30d3d21501026e7ab0387f63f0da756acff8fe425562ac69b |
+| entries/orientation/reading-order-per-audience.md | 844bca84b984bcf51f554475996da347e1ec5d55993ebe6c1790d263d6136752 |
+| entries/release-and-change/release-calendar-and-title-changelog.md | ebe2d23a2ad409db9b972fb5b2b6eab86150904571638f5dec7b116ccf3734a5 |
+| entries/security-reporting/one-screen-policy.md | f6670c72bf93d848aaf0f530ba77efc2beac21428025f9f0dbd636c037664e20 |
 
-Entries were copied from the working tree after Ticket 5 close-out (prose about 600 words, evidence tables separate). The source commit above is the last committed state in the source repository; entry hashes are the authority for the bundled copies.
+Entries were refreshed 2026-12-16: sample paths corrected where sample files now exist among the 57 samples, pending layer marks named, review dates unchanged at 2026-12-09. Entry hashes are the authority for the bundled copies. Anyone can verify the bundle from this repository alone: recompute each hash, and compare each bundled entry with the source entry in catalog/entries/. The repository consistency tests do both.

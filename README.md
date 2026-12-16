@@ -113,22 +113,23 @@ This tree is one worked example. Existing homes stay authoritative where they al
 
 ## Deterministic helpers, when checks must be mechanical
 
-Skills carry the judgement calls, while mechanical checks belong to scripts and project tests, because a check that must always hold should not depend on a model remembering it. Four optional, dependency-free helpers (Python 3, with Node.js 22+ equivalents) cover the checks projects reach for most:
+Skills carry the judgement calls, while mechanical checks belong to scripts and project tests, because a check that must always hold should not depend on a model remembering it. Four optional, dependency-free helpers (Python 3, with Node.js 22+ fallbacks) cover the checks projects reach for most. A fifth, the write-set guard, is Python-only today:
 
-| Helper            | Home      | What it proves                                   |
+| Helper            | Home      | What it checks                                   |
 | ----------------- | --------- | ------------------------------------------------ |
 | Token estimator   | structure | Approximate reading cost of named files          |
 | Collision preview | scaffold  | Whether proposed sibling names are already taken |
 | File inventory    | audit     | Which selected files changed, by SHA-256         |
 | Link checker      | audit     | Whether named local Markdown targets exist       |
+| Write-set guard   | scaffold  | Whether changed paths stayed inside the write set recorded before the work |
 
-Helpers report evidence, but they approve nothing, so acceptance still comes from the audit verdict and your decision. Custom checks beyond these follow the guide owned by `galleon-audit`, which means the script and its output save with the work and print their evidence for anyone to inspect. The audit re-runs each script and runs a negative check before anyone trusts it, and a check that cannot run is recorded as UNKNOWN with the exact command and reason.
+Helpers report evidence, but they approve nothing, so acceptance still comes from the audit verdict and your decision. The write-set guard record is self-attested, because the builder records the approved set before the work, so a passing guard check proves consistency with the record only. Audit cross-checks the record approved set, the baseline exclusions, and the changed paths inside the set against the accepted plan exact write set before the verdict relies on the guard result. Custom checks beyond these follow the guide owned by `galleon-audit`, which means the script and its output save with the work and print their evidence for anyone to inspect. The audit re-runs each script and runs a negative check before anyone trusts it, and a check that cannot run is recorded as UNKNOWN with the exact command and reason.
 
 ## Evidence and limits
 
-The four-skill edition completed an end-to-end chain proof in December 2026 on a disposable project. Structure proposed a shape after a catalog lookup, scaffold built exactly the approved write set, and an independent audit passed every clause. You gated live at all three approvals.
+The four-skill edition completed an end-to-end chain proof in December 2026 on a disposable project. Structure proposed a shape but did not invoke the catalog; the operator caught that omission, a separate catalog lookup supplied amendments, scaffold built exactly the approved write set, and an independent audit passed every clause. You gated live at all three approvals.
 
-The proof covers one synthetic project and one run, so read it as a strong signal rather than proof for every project. Its first audit pass ran at a weaker separation tier (same model, fresh session for builder and checker), and a rerun on a different model passed at the stronger tier. Free endpoints froze repeatedly during the proof because free allowances ran out, which is why long sessions now get a one-line probe first. Earlier editions recorded 99 automated tests, helper parity results, and three CLI continuation trials, and those results qualify the helper scripts (which moved unchanged into this edition) without qualifying the new skills as bootstrap evidence. An independent unfamiliar-reader trial against the shipped kit is still pending, and detail and limits live in [Verification and limits](docs/verification.md).
+The proof covers one synthetic project and one run, so read it as a strong signal rather than proof for every project. Its first audit pass ran at a weaker separation tier (same model, fresh session for builder and checker), and a rerun on a different model passed at the stronger tier. Free endpoints froze repeatedly during the proof because free allowances ran out, which is why long sessions now get a one-line probe first. Earlier editions recorded automated tests, helper parity results, and three CLI continuation trials, and those results qualify the helper scripts (which moved unchanged into this edition) without qualifying the new skills as bootstrap evidence. An independent unfamiliar-reader trial against the shipped kit is still pending, and detail and limits live in [Verification and limits](docs/verification.md).
 
 ## Start using Galleon
 

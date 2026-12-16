@@ -16,8 +16,9 @@ If Python is absent, `scripts/count_tokens.mjs` (Node.js 22+) takes the same arg
 and prints the same report as the Python script under Python 3.14, for example
 `node skills/structure/scripts/count_tokens.mjs architecture.md`. Node.js cannot see the
 original bytes of an argument that is not valid UTF-8, so it stops with status 2 for any
-argument containing U+FFFD. With no runtime, estimate by hand from the file sizes and
-say so.
+argument containing U+FFFD. With no runtime, record the reading cost as UNKNOWN with the exact
+command and the reason. Do not estimate by hand; the structure skill
+forbids estimates.
 
 In an installed skill, use its local [script](scripts/count_tokens.py) path instead.
 Pass only explicitly selected files. Quote paths with spaces. On Windows, use your

@@ -1,0 +1,6 @@
+# Catalog bytes are hashed and byte-compared by the consistency tests.
+# Pin LF so Windows checkouts hash the same bytes as macOS and Linux.
+skills/catalog/**/*.md text eol=lf
+catalog/entries/**/*.md text eol=lf
+catalog/samples/**/*.md text eol=lf
+catalog/*.md text eol=lf

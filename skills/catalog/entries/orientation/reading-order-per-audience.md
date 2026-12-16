@@ -10,7 +10,7 @@ A newcomer, person or agent, lands at a commit and cannot find the project's pur
 
 - **Work shape:** a repository newcomers must read before changing, serving users, contributors, and agents, where filenames alone do not explain the structure.
 - **Decision authority:** any.
-- **Agent role:** essential. Agents have no memory of earlier visits, so the map and invariants belong in the first file read.
+- **Agent role:** routine, where agents are regular readers. Agents have no memory of earlier visits, so the map and invariants belong in the first file read.
 - **Smaller scope suffices** when the public API is the whole story: a usage section and generated API docs orient small-library readers (retry-go).
 
 ## The practice
@@ -29,6 +29,17 @@ A newcomer, person or agent, lands at a commit and cannot find the project's pur
 Separate doors send users to user docs and agents to the map. Top-level invariants prevent common breakage before edits. In-repo paths work offline at a commit, and CI-verified maps stay true instead of contradicting themselves.
 
 ## Evidence
+
+Sample files: nuqs `catalog/samples/47ng-nuqs.md`; Django
+`catalog/samples/django-django.md`; training-material
+`catalog/samples/galaxyproject-training-material.md`; curl
+`catalog/samples/curl-curl.md`; mise `catalog/samples/jdx-mise.md`;
+grok-build `catalog/samples/xai-org-grok-build.md`; woocommerce-ios
+`catalog/samples/woocommerce-woocommerce-ios.md`; chaos-mesh
+`catalog/samples/chaos-mesh-chaos-mesh.md`; andon
+`catalog/samples/mitaku-andon.md`; quantecon
+`catalog/samples/quantecon-quantecon-py.md`; ArcadeDB
+`catalog/samples/arcadedata-arcadedb.md`.
 
 | Step | Sample | What it shows | Marks | Standing |
 | --- | --- | --- | --- | --- |
